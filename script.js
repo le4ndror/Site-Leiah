@@ -339,6 +339,8 @@ function buildBubbles(seed, w, h, nColors, density = 1, scale = 1) {
       toggle.setAttribute("aria-expanded", String(expanded));
       toggle.textContent = expanded ? "Ler menos" : "Ler mais";
       intro.classList.toggle("aa-intro-clamped", !expanded);
+      // Recalcula o pin antes que o texto expandido fique recortado pela tela fixa.
+      if (window.ScrollTrigger) ScrollTrigger.refresh();
     });
     intro.classList.add("aa-intro-clamped");
     intro.after(toggle);
@@ -368,7 +370,12 @@ function buildBubbles(seed, w, h, nColors, density = 1, scale = 1) {
   };
 
   const mm = gsap.matchMedia();
-  mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
+  mm.add({
+    desktop: "(min-width: 768px)",
+    mobile: "(max-width: 767px)",
+    motion: "(prefers-reduced-motion: no-preference)"
+  }, ({ conditions: { mobile, motion } }) => {
+    if (!motion) return;
     // tudo que não é a palavra some no começo do zoom
     const chrome = root.querySelectorAll(".aa-top, .aa-copy, .aa-head-img, .aa-hint, .aa-info, .aa-bg");
 
@@ -379,6 +386,11 @@ function buildBubbles(seed, w, h, nColors, density = 1, scale = 1) {
     };
     const dy = () => {
       const r = wm.getBoundingClientRect();
+      if (mobile) {
+        // A descrição expandida pode ser mais alta que a tela. O zoom começa no fim do painel.
+        const screenCenter = root.getBoundingClientRect().bottom - innerHeight / 2;
+        return screenCenter - (r.top + r.height / 2 - gsap.getProperty(wm, "y"));
+      }
       return innerHeight / 2 - (r.top + r.height / 2 - gsap.getProperty(wm, "y"));
     };
 
@@ -386,9 +398,9 @@ function buildBubbles(seed, w, h, nColors, density = 1, scale = 1) {
       defaults: { ease: "none" },
       scrollTrigger: {
         trigger: first,
-        start: "top top",
-        end: ZOOM.distance,
-        scrub: ZOOM.scrub,
+        start: mobile ? "clamp(bottom bottom)" : "top top",
+        end: mobile ? () => "+=" + Math.max(300, Math.min(innerHeight * 0.8, 650)) : ZOOM.distance,
+        scrub: mobile ? true : ZOOM.scrub,
         pin: true,
         anticipatePin: 1,
         invalidateOnRefresh: true,
@@ -429,7 +441,25 @@ function buildBubbles(seed, w, h, nColors, density = 1, scale = 1) {
 
   const mm = gsap.matchMedia();
 
-  // No celular (ou com movimento reduzido), as seções entram pelo fluxo normal.
+  // No celular, a tela anterior some antes de a próxima aparecer.
+  // Anime só os elementos visuais, mantendo intacta a geometria do palco sticky.
+  mm.add("(max-width: 767px) and (prefers-reduced-motion: no-preference)", () => {
+    const opening = sections[0].querySelector("[data-flow-inner]");
+    const timelinePin = sections[1].querySelector(".tl-pin");
+    const timelineCard = timelinePin?.querySelector(".tl-card");
+    const portfolio = sections[2]?.querySelector(".hero");
+    if (!opening || !timelineCard || !portfolio) return;
+
+    [[opening, timelineCard, sections[1]], [timelinePin, portfolio, sections[2]]].forEach(([outgoing, incoming, section]) => {
+      gsap.set(incoming, { autoAlpha: 0, scale: 1.04, y: 8 });
+      gsap.timeline({
+        scrollTrigger: { trigger: section, start: "top bottom", end: "top top", scrub: true }
+      })
+        .to(outgoing, { autoAlpha: 0, duration: 0.45, ease: "power1.in" }, 0)
+        .to(incoming, { autoAlpha: 1, scale: 1, y: 0, duration: 0.55, ease: "power2.out" }, 0.45);
+    });
+  });
+
   mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
     const entering = [];
 

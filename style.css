@@ -87,10 +87,10 @@ html,body{margin:0;padding:0}
 .aa-wm{will-change:transform;transform-origin:50% 50%}
 .aa-zooming .aa-wm{cursor:default}
 
-/* Abertura compacta no celular, sem ocupar uma altura de tela à força. */
+/* Uma tela para a abertura, com o painel compacto no centro. */
 .aa-intro-toggle{display:none}
 @media (max-width:767px){
-  .aa-root,.aa-shell,.aa-glass{min-height:0}
+  .aa-glass{min-height:0}
   .aa-shell{padding:12px}
   .aa-glass{max-width:34rem;padding:clamp(12px,4vw,24px);gap:14px;border-radius:22px}
   .aa-brand{font-size:17px;gap:7px}

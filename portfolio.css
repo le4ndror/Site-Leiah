@@ -388,9 +388,9 @@
 .jk .service-desc a{text-decoration:underline;text-underline-offset:.2em;word-break:break-all;transition:opacity .2s ease}
 .jk .service-desc a:hover{opacity:.6}
 
-/* No celular, as seções acompanham o conteúdo em vez de ocupar uma tela cada. */
+/* Hero em uma tela própria e seções internas mais compactas no celular. */
 @media(max-width:767px){
-  .jk .hero{height:auto;display:grid;gap:12px;padding:12px 14px 20px}
+  .jk .hero{height:auto;min-height:100svh;display:grid;align-content:center;gap:12px;padding:12px 14px 20px}
   .jk .nav{padding:0;gap:5px;flex-wrap:wrap;font-size:clamp(.69rem,2.8vw,.95rem)}
   .jk .nav a{display:grid;place-items:center;min-height:44px}
   .jk .hero-title-wrap{margin:0}
@@ -418,8 +418,8 @@
   .jk .service{padding:14px 0;gap:10px}
   .jk .service-num,.jk .card-num{font-size:clamp(1.8rem,7vw,2.8rem)}
   .jk .service-body{min-width:0}
-  .jk .card-wrap{min-height:0;margin-bottom:12px}
-  .jk .card{position:relative;top:auto;transform:none!important;border-radius:20px;padding:12px}
+  .jk .card-wrap{min-height:0;padding-bottom:clamp(16px,5svh,42px)}
+  .jk .card{--base:12px;top:calc(var(--base) + var(--i) * 10px);border-radius:20px;padding:12px}
   .jk .card-imgs{flex-direction:column;gap:8px}
   .jk .col1,.jk .col2{width:100%}
   .jk .col1{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}

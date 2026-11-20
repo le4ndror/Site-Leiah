@@ -13,7 +13,7 @@
 
   var imgs = new Array(TOTAL), loaded = 0, inflight = 0, MAXFLIGHT = 8, cursor = 0;
   var target = 0, shown = 0, lastDrawn = -1, activeStage = -1, started = false, ready = false;
-  var scrollable = 0, scrollStart = 0;
+  var scrollable = 0;
 
   function src(i) { return 'frames/f' + String(i + 1).padStart(4, '0') + '.webp'; }
 
@@ -38,20 +38,14 @@
   }
 
   function measureScroll() {
-    var padding = mobile.matches ? getComputedStyle(section) : null;
-    var top = padding ? parseFloat(padding.paddingTop) : 0;
-    scrollStart = padding ? top - parseFloat(getComputedStyle(pin).top) : 0;
-    scrollable = Math.max(1, padding
-      ? section.clientHeight - pin.offsetHeight - top - parseFloat(padding.paddingBottom)
-      : section.offsetHeight - window.innerHeight);
+    scrollable = Math.max(1, section.offsetHeight - (mobile.matches ? pin.offsetHeight : window.innerHeight));
   }
 
   function size() {
     var r = { width: cv.clientWidth, height: cv.clientHeight }, d = Math.min(window.devicePixelRatio || 1, 2);
     cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
     measureScroll();
-    lastDrawn = -1; dirty = true;
-    if (!mobile.matches) fitSigns();
+    lastDrawn = -1; dirty = true; fitSigns();
   }
 
   // desenha o frame mais próximo já carregado (para trás, e se não houver, para frente)
@@ -73,7 +67,7 @@
   var ZMAX = 1.55, signs = [], captions = [];
   var caption = document.createElement('div');
   caption.className = 'tl-caption';
-  pin.insertBefore(caption, hint);
+  hint.before(caption);
   STAGES.forEach(function (S, k) {
     var el = document.createElement('div'); el.className = 'tl-sign';
     el.setAttribute('aria-hidden', 'true');
@@ -127,7 +121,7 @@
     var sw = zoom.clientWidth, sh = zoom.clientHeight, pwid = panel.clientWidth;
     var ox = sw / 2 + ((r[0] + r[2]) / 2 - 0.5) * pwid;
     zoom.style.transformOrigin = ox + 'px ' + (sh * 0.08) + 'px';
-    var maxZoom = mobile.matches ? 1.18 : ZMAX;
+    var maxZoom = mobile.matches ? 1.24 : ZMAX;
     zoom.style.transform = z > 0.001 ? 'scale(' + (1 + (maxZoom - 1) * z).toFixed(4) + ')' : '';
   }
 
@@ -145,7 +139,7 @@
 
   var dirty = true;
   function readScroll() {
-    var distance = -section.getBoundingClientRect().top - scrollStart;
+    var distance = -section.getBoundingClientRect().top;
     var p = Math.min(1, Math.max(0, distance / scrollable));
     target = p * (TOTAL - 1);
     if (!started && distance > 4) { started = true; hint.classList.add('tl-gone'); }
@@ -172,7 +166,7 @@
   items.forEach(function (li, i) {
     li.querySelector('button').addEventListener('click', function () {
       var f = i * PER + 4 * FPS;
-      var y = section.getBoundingClientRect().top + window.scrollY + scrollStart + (f / (TOTAL - 1)) * scrollable;
+      var y = section.getBoundingClientRect().top + window.scrollY + (f / (TOTAL - 1)) * scrollable;
       window.scrollTo({ top: y, behavior: reduced.matches ? 'auto' : 'smooth' });
     });
   });
@@ -183,7 +177,8 @@
     else { measureScroll(); dirty = true; }
   });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {
-    if (mobile.matches) measureScroll(); else fitSigns();
+    fitSigns();
+    if (mobile.matches) measureScroll();
     dirty = true;
   });
   size();
