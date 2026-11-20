@@ -86,9 +86,8 @@ function buildBubbles(seed, w, h, nColors, density = 1, scale = 1) {
 (function () {
   const cv = $("#cv"), ctx = cv.getContext("2d"), host = $("#wm");
   const rand = mulberry32(CONFIG.seed ^ 0x5bd1e995);
-  const popsEl = $("#pops");
   let w = 0, h = 0, dpr = 1, list = [], sparks = [];
-  let raf = 0, running = false, visible = true, textSize = 0, textW = 0, textFor = "", pops = 0;
+  let raf = 0, running = false, visible = true, textSize = 0, textW = 0, textFor = "";
   const ptr = { x: -1e4, y: -1e4, on: false, dx: 0, dy: 0 };
   const FIT = 0.8; // largura da palavra em relação ao quadro (diminua para a palavra ficar menor)
 
@@ -217,8 +216,6 @@ function buildBubbles(seed, w, h, nColors, density = 1, scale = 1) {
           sparks.push({ x: b.x + b.ox, y: b.y + b.oy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: b.r * (0.18 + rand() * 0.22), c: old, life: 1 });
         }
       }
-      pops++;
-      popsEl.textContent = pops + " estouradas";
       if (!running) draw(performance.now());
       break;
     }
@@ -377,7 +374,9 @@ function buildBubbles(seed, w, h, nColors, density = 1, scale = 1) {
   }, ({ conditions: { mobile, motion } }) => {
     if (!motion) return;
     // tudo que não é a palavra some no começo do zoom
-    const chrome = root.querySelectorAll(".aa-top, .aa-copy, .aa-head-img, .aa-hint, .aa-info, .aa-bg");
+    const chrome = root.querySelectorAll(".aa-top, .aa-copy, .aa-head-img, .aa-info, .aa-bg");
+    const nextScreen = mobile && document.getElementById("journey");
+    if (nextScreen) gsap.set(nextScreen, { autoAlpha: 0 });
 
     // leva o centro da palavra para o centro da tela
     const dx = () => {
@@ -397,6 +396,7 @@ function buildBubbles(seed, w, h, nColors, density = 1, scale = 1) {
     const tl = gsap.timeline({
       defaults: { ease: "none" },
       scrollTrigger: {
+        id: mobile ? "aa-mobile-zoom" : undefined,
         trigger: first,
         start: mobile ? "clamp(bottom bottom)" : "top top",
         end: mobile ? () => "+=" + Math.max(300, Math.min(innerHeight * 0.8, 650)) : ZOOM.distance,
@@ -412,6 +412,9 @@ function buildBubbles(seed, w, h, nColors, density = 1, scale = 1) {
       .to(wm, { x: dx, y: dy, duration: 0.45, ease: "power2.inOut" }, 0)
       .to(wm, { scale: ZOOM.scale, duration: 1, ease: "power3.in" }, 0)
       .to(wash, { opacity: 1, duration: 0.25, ease: "power1.in" }, 0.75);
+
+    // No celular, segura a tela vermelha depois do zoom antes de liberar a timeline.
+    if (nextScreen) tl.set(nextScreen, { autoAlpha: 1 }, 1.12);
 
     return () => root.classList.remove("aa-zooming");
   });
@@ -452,8 +455,11 @@ function buildBubbles(seed, w, h, nColors, density = 1, scale = 1) {
 
     [[opening, timelineCard, sections[1]], [timelinePin, portfolio, sections[2]]].forEach(([outgoing, incoming, section]) => {
       gsap.set(incoming, { autoAlpha: 0, scale: 1.04, y: 8 });
+      const start = outgoing === opening
+        ? () => ScrollTrigger.getById("aa-mobile-zoom")?.end ?? "top bottom"
+        : "top bottom";
       gsap.timeline({
-        scrollTrigger: { trigger: section, start: "top bottom", end: "top top", scrub: true }
+        scrollTrigger: { trigger: section, start, end: "top top", scrub: true }
       })
         .to(outgoing, { autoAlpha: 0, duration: 0.45, ease: "power1.in" }, 0)
         .to(incoming, { autoAlpha: 1, scale: 1, y: 0, duration: 0.55, ease: "power2.out" }, 0.45);
