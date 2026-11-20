@@ -323,6 +323,26 @@ function buildBubbles(seed, w, h, nColors, density = 1, scale = 1) {
   const go = document.querySelector(".aa-btn-light");
   const target = document.getElementById("journey");
   if (go && target) go.addEventListener("click", () => target.scrollIntoView({ behavior: reduced ? "auto" : "smooth" }));
+
+  // Em telas estreitas, deixa a descrição completa disponível sem alongar a abertura.
+  const intro = $(".aa-copy p");
+  if (intro) {
+    intro.id = "aa-intro";
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "aa-intro-toggle";
+    toggle.textContent = "Ler mais";
+    toggle.setAttribute("aria-controls", intro.id);
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.addEventListener("click", () => {
+      const expanded = toggle.getAttribute("aria-expanded") === "false";
+      toggle.setAttribute("aria-expanded", String(expanded));
+      toggle.textContent = expanded ? "Ler menos" : "Ler mais";
+      intro.classList.toggle("aa-intro-clamped", !expanded);
+    });
+    intro.classList.add("aa-intro-clamped");
+    intro.after(toggle);
+  }
 })();
 
 /* ================== Scroll to scale: zoom na palavra "Leiah" ==================
@@ -348,7 +368,7 @@ function buildBubbles(seed, w, h, nColors, density = 1, scale = 1) {
   };
 
   const mm = gsap.matchMedia();
-  mm.add("(prefers-reduced-motion: no-preference)", () => {
+  mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
     // tudo que não é a palavra some no começo do zoom
     const chrome = root.querySelectorAll(".aa-top, .aa-copy, .aa-head-img, .aa-hint, .aa-info, .aa-bg");
 
@@ -409,8 +429,8 @@ function buildBubbles(seed, w, h, nColors, density = 1, scale = 1) {
 
   const mm = gsap.matchMedia();
 
-  // com "movimento reduzido" ligado, nenhuma transição é criada
-  mm.add("(prefers-reduced-motion: no-preference)", () => {
+  // No celular (ou com movimento reduzido), as seções entram pelo fluxo normal.
+  mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
     const entering = [];
 
     sections.forEach((section, i) => {

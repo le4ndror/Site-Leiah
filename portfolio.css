@@ -387,3 +387,46 @@
 .jk .service-desc.is-link{opacity:.85}
 .jk .service-desc a{text-decoration:underline;text-underline-offset:.2em;word-break:break-all;transition:opacity .2s ease}
 .jk .service-desc a:hover{opacity:.6}
+
+/* No celular, as seções acompanham o conteúdo em vez de ocupar uma tela cada. */
+@media(max-width:767px){
+  .jk .hero{height:auto;display:grid;gap:12px;padding:12px 14px 20px}
+  .jk .nav{padding:0;gap:5px;flex-wrap:wrap;font-size:clamp(.69rem,2.8vw,.95rem)}
+  .jk .nav a{display:grid;place-items:center;min-height:44px}
+  .jk .hero-title-wrap{margin:0}
+  .jk .hero .hero-h1{font-size:10vw}
+  .jk .hero-h1.tech-on{height:16vw}
+  .jk .hero .portrait{position:static;transform:none;width:100%;order:1}
+  .jk .hero-bottom{order:2;margin:0;padding:0;gap:10px;align-items:center}
+  .jk .hero-tagline{max-width:24ch}
+  .jk .contact-btn,.jk .live-btn{padding:.65rem 1rem}
+  .jk .section-title{font-size:clamp(1.875rem,8vw,3.5rem);overflow-wrap:anywhere}
+  .jk .marquee{padding:18px 0 24px;gap:8px}
+  .jk .tile{height:clamp(112px,30vw,185px);font-size:1.25rem;padding:1rem}
+  .jk .about{min-height:0;padding:36px 14px}
+  .jk .decor{width:64px;opacity:.5}
+  .jk .about-inner,.jk .about-text{gap:20px}
+  .jk .about-more{gap:12px}
+  .jk .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .jk .stat,.jk .rule,.jk .person{border-radius:16px;padding:12px}
+  .jk .stat b{font-size:2.2rem}
+  .jk .stat span{font-size:.82rem}
+  .jk .services,.jk .projects{border-radius:24px 24px 0 0;padding:30px 14px 38px}
+  .jk .projects,.jk .services.sec{margin-top:-12px}
+  .jk .sec-sub,.jk .projects-title{margin-bottom:16px}
+  .jk .projects .cards+.projects-title{margin-top:22px}
+  .jk .service{padding:14px 0;gap:10px}
+  .jk .service-num,.jk .card-num{font-size:clamp(1.8rem,7vw,2.8rem)}
+  .jk .service-body{min-width:0}
+  .jk .card-wrap{min-height:0;margin-bottom:12px}
+  .jk .card{position:relative;top:auto;transform:none!important;border-radius:20px;padding:12px}
+  .jk .card-imgs{flex-direction:column;gap:8px}
+  .jk .col1,.jk .col2{width:100%}
+  .jk .col1{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .jk .pn{border-radius:14px;padding:10px;overflow-wrap:anywhere}
+  .jk .rule-n{font-size:2.2rem}
+  .jk .rule p{font-size:.95rem}
+  .jk .flowline{margin-top:18px}
+  .jk .cta{gap:12px;padding:6px 0}
+  .jk .foot{gap:14px;padding-top:18px;margin-top:22px}
+}
