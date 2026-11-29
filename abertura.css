@@ -1,0 +1,260 @@
+.leiah-opening {
+    color-scheme: dark;
+    font-family: system-ui, sans-serif;
+    color: #eef3fa;
+    --gutter: clamp(20px, 6vw, 100px);
+    --frame-space: clamp(12px, 1.65vw, 26px);
+    --frame-radius: clamp(14px, 1.7vw, 26px);
+    --frame-height: calc(100svh - 2 * var(--frame-space));
+    position: relative;
+    isolation: isolate;
+    margin: 0;
+    min-height: 100svh;
+    padding: var(--frame-space);
+    background: #080b16;
+}
+
+.leiah-opening .ambient {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background: #080b16;
+}
+
+/* Same slideshow behind the glass, enlarged and softly out of focus. */
+.leiah-opening .ambient .photo {
+    transform: scale(1.065);
+    filter: blur(9px) brightness(.66) saturate(1.18);
+}
+
+.leiah-opening .ambient::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 58%, #06091558);
+}
+
+.leiah-opening button { font: inherit; }
+.leiah-opening [hidden] { display: none !important; }
+
+.leiah-opening .opening-panel {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: max(600px, var(--frame-height));
+    overflow: hidden;
+    border-radius: var(--frame-radius);
+    padding: clamp(20px, 4vh, 42px) var(--gutter) clamp(28px, 5vh, 62px);
+    box-shadow: 0 10px 28px #02050d99, 0 0 0 1px #b9d6ff24;
+}
+
+/* The reflections stay on the rim, away from the gallery and typography. */
+.leiah-opening .opening-panel::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    pointer-events: none;
+    box-shadow: inset 0 1px 0 #d6e9ff38, inset 0 0 0 1px #a8c7ef21;
+}
+
+@supports (mask-composite: exclude) {
+    .leiah-opening .opening-panel::after {
+        padding: 1px;
+        background: linear-gradient(145deg, #cfe5ff66, #a7c6f01a 23%, transparent 46%, #a6c4ed1a 70%, #c0d8f766);
+        backdrop-filter: blur(5px);
+        mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        mask-composite: exclude;
+    }
+}
+
+.leiah-opening .backdrop,
+.leiah-opening .backdrop::after,
+.leiah-opening .photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.leiah-opening .backdrop { z-index: -1; }
+
+.leiah-opening .backdrop::after {
+    content: '';
+    background:
+        linear-gradient(180deg, #080b169c, transparent 24%, #080b160a 38%, #080b168c 61%, #080b16 91%),
+        linear-gradient(115deg, #070c2652, #141b540a 62%, #111b526b);
+}
+
+.leiah-opening .photo {
+    object-fit: cover;
+    object-position: 50% 38%;
+    opacity: 0;
+    transition: opacity 600ms ease;
+}
+
+.leiah-opening .photo.active { opacity: 1; }
+.leiah-opening .photo-bancada { object-position: 50% 45%; }
+.leiah-opening .photo-equipe { object-position: 50% 36%; }
+
+.leiah-opening .logo {
+    display: block;
+    width: clamp(136px, 16vw, 206px);
+    height: auto;
+    filter: drop-shadow(0 3px 12px #020615b3);
+}
+
+.leiah-opening .lower { margin-top: min(26vh, 190px); }
+
+.leiah-opening .gallery {
+    display: flex;
+    justify-content: flex-end;
+    border-bottom: 1px solid #d1e2ff38;
+    margin-bottom: clamp(15px, 3vh, 32px);
+}
+
+.leiah-opening .gallery-controls,
+.leiah-opening .gallery-steps {
+    display: flex;
+    align-items: center;
+}
+
+.leiah-opening .gallery-controls { gap: 9px; }
+
+.leiah-opening .step,
+.leiah-opening .playback {
+    display: grid;
+    place-items: center;
+    color: #ecf3ff;
+    padding: 0;
+    cursor: pointer;
+}
+
+.leiah-opening .step {
+    width: 32px;
+    height: 44px;
+    background: transparent;
+    border: 0;
+}
+
+.leiah-opening .step::before {
+    content: '';
+    width: 19px;
+    height: 3px;
+    border-radius: 99px;
+    background: #bdcde0a3;
+}
+
+.leiah-opening .step[aria-pressed="true"]::before { background: #d7eaff; }
+
+.leiah-opening .playback {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid #cbdaed84;
+    background: #0a1124cc;
+    transform: scale(.82);
+}
+
+.leiah-opening .playback svg {
+    width: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+.leiah-opening .playback .play-icon { display: none; }
+.leiah-opening .playback.is-paused .play-icon { display: block; }
+.leiah-opening .playback.is-paused .pause-icon { display: none; }
+.leiah-opening button:focus-visible { outline: 2px solid #c9e4ff; outline-offset: -2px; }
+
+.leiah-opening .title {
+    display: flex;
+    align-items: flex-end;
+    gap: clamp(24px, 4.5vw, 76px);
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: -.068em;
+    font-weight: 950;
+    line-height: .97;
+}
+
+.leiah-opening .title-brand {
+    position: relative;
+    z-index: 1;
+    transform-origin: center;
+    font-size: clamp(5rem, 18vw, 17rem);
+    line-height: .79;
+    background: linear-gradient(180deg, #f1f6fa 10%, #adbdd0 85%);
+    color: #d6e4f0;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    padding: .04em .055em .04em 0;
+    -webkit-text-stroke: .018em #e3ebf52b;
+}
+
+.leiah-opening .title-expansion {
+    font-size: clamp(1.2rem, 3.32vw, 3.8rem);
+    line-height: .98;
+    letter-spacing: -.045em;
+    -webkit-text-stroke: .017em currentColor;
+}
+
+.leiah-opening .title-line { display: block; }
+.leiah-opening .title-line + .title-line { margin-top: .12em; }
+
+.leiah-opening .title-accent {
+    display: inline-block;
+    margin-top: .16em;
+    padding: .13em .26em .12em .21em;
+    color: #11254e;
+    background: #c1d8f2;
+}
+
+@media (max-width: 959px) {
+    .leiah-opening {
+        --frame-space: clamp(8px, 2vw, 14px);
+        --gutter: clamp(14px, 5vw, 44px);
+    }
+    .leiah-opening .opening-panel {
+        min-height: var(--frame-height);
+        padding-block: clamp(14px, 3.8svh, 32px);
+    }
+    .leiah-opening .logo { width: clamp(115px, 27vw, 168px); }
+    .leiah-opening .lower { margin-top: clamp(35px, 14svh, 126px); }
+    .leiah-opening .step { width: 44px; }
+    .leiah-opening .title {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: clamp(10px, 3vw, 20px);
+    }
+    .leiah-opening .title-brand { font-size: clamp(4rem, 20vw, 11rem); }
+    .leiah-opening .title-expansion {
+        font-size: clamp(1.12rem, 5.9vw, 2.9rem);
+        line-height: 1.05;
+        text-wrap: balance;
+    }
+    .leiah-opening .photo-equipe { object-position: 55% 34%; }
+}
+
+@media (540px <= width < 960px) and (max-height: 520px) and (orientation: landscape) {
+    .leiah-opening .opening-panel { padding-block: 12px 16px; }
+    .leiah-opening .logo { width: clamp(94px, 22svh, 130px); }
+    .leiah-opening .lower { margin-top: 0; }
+    .leiah-opening .gallery { margin-bottom: 10px; }
+    .leiah-opening .title { flex-direction: row; align-items: flex-end; gap: 4vw; }
+    .leiah-opening .title-brand { font-size: clamp(4rem, min(16vw, 26svh), 8rem); }
+    .leiah-opening .title-expansion { font-size: clamp(1rem, min(3.2vw, 7.5svh), 2rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .leiah-opening .photo { transition: none; }
+}

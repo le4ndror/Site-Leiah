@@ -8,10 +8,11 @@
   var fill = document.getElementById('tlFill');
   var hint = document.getElementById('tlHint'), hintTxt = document.getElementById('tlHintTxt');
   var pin = section.querySelector('.tl-pin');
-  var mobile = window.matchMedia('(max-width: 767px)');
+  var mobile = window.matchMedia('(width < 960px)');
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  var imgs = new Array(TOTAL), loaded = 0, inflight = 0, MAXFLIGHT = 8, cursor = 0;
+  var imgs = new Array(TOTAL), loaded = 0, inflight = 0, cursor = 0;
+  var pageReady = document.readyState === 'complete', near = false, running = false;
   var target = 0, shown = 0, lastDrawn = -1, activeStage = -1, started = false, ready = false;
   var scrollable = 0;
 
@@ -19,18 +20,24 @@
 
   // Carrega frames: primeiro os que estão perto de onde o scroll está, depois o resto em ordem
   function next() {
-    var t = Math.round(shown), i, k;
-    for (k = 0; k < 90; k++) { i = t + k; if (i < TOTAL && !imgs[i]) return i; }
-    while (cursor < TOTAL && imgs[cursor]) cursor++;
-    return cursor < TOTAL ? cursor : -1;
+    var step = mobile.matches ? 4 : 1;
+    var t = Math.round(target / step) * step;
+    for (var k = 0; k < 90; k += step) {
+      if (t + k < TOTAL && !imgs[t + k]) return t + k;
+      if (t - k >= 0 && !imgs[t - k]) return t - k;
+    }
+    while (cursor < TOTAL && imgs[cursor]) cursor += step;
+    if (cursor < TOTAL) return cursor;
+    return imgs[TOTAL - 1] ? -1 : TOTAL - 1;
   }
   function pump() {
-    while (inflight < MAXFLIGHT) {
+    if (!pageReady || (mobile.matches && !near)) return;
+    while (inflight < (mobile.matches ? 4 : 8)) {
       var i = next(); if (i < 0) return;
       var im = new Image(); imgs[i] = im; inflight++;
       im.onload = im.onerror = (function (im) { return function () {
         inflight--; im.ok = !!im.naturalWidth; loaded++;
-        if (!ready && loaded >= 96) { ready = true; hintTxt.textContent = 'Role para começar'; }
+        if (!ready && loaded >= (mobile.matches ? 24 : 96)) { ready = true; hintTxt.textContent = 'Role para começar'; }
         pump(); dirty = true;
       }; })(im);
       im.src = src(i);
@@ -42,7 +49,7 @@
   }
 
   function size() {
-    var r = { width: cv.clientWidth, height: cv.clientHeight }, d = Math.min(window.devicePixelRatio || 1, 2);
+    var r = { width: cv.clientWidth, height: cv.clientHeight }, d = Math.min(window.devicePixelRatio || 1, mobile.matches ? 1.5 : 2);
     cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
     measureScroll();
     lastDrawn = -1; dirty = true; fitSigns();
@@ -50,10 +57,14 @@
 
   // desenha o frame mais próximo já carregado (para trás, e se não houver, para frente)
   function draw(f) {
-    var i = f, im = null, k;
-    for (k = 0; k < 400 && i - k >= 0; k++) { var c = imgs[i - k]; if (c && c.ok) { im = c; break; } }
-    if (!im) for (k = 1; k < 400 && i + k < TOTAL; k++) { var c2 = imgs[i + k]; if (c2 && c2.ok) { im = c2; break; } }
-    if (!im || i === lastDrawn && k === 0) return;
+    var i = f, im = null;
+    for (var k = 0; k < 400; k++) {
+      if (imgs[f - k] && imgs[f - k].ok) i = f - k;
+      else if (imgs[f + k] && imgs[f + k].ok) i = f + k;
+      else continue;
+      im = imgs[i]; break;
+    }
+    if (!im || i === lastDrawn) return;
     var W = cv.width, H = cv.height, s = H / im.naturalHeight, w = im.naturalWidth * s;
     ctx.fillStyle = '#08041c'; ctx.fillRect(0, 0, W, H);
     ctx.drawImage(im, (W - w) / 2, 0, w, H);
@@ -132,7 +143,12 @@
     fill.style.width = 'calc((100% - 100% / 8) * ' + p + ')';
     if (st !== activeStage) {
       activeStage = st;
-      items.forEach(function (li, k) { li.classList.toggle('on', k === st); li.classList.toggle('done', k < st); });
+      items.forEach(function (li, k) {
+        li.classList.toggle('on', k === st); li.classList.toggle('done', k < st);
+        var button = li.querySelector('button');
+        if (k === st) button.setAttribute('aria-current', 'step');
+        else button.removeAttribute('aria-current');
+      });
       captions.forEach(function (card, k) { card.classList.toggle('on', k === st); });
     }
   }
@@ -145,10 +161,10 @@
     if (!started && distance > 4) { started = true; hint.classList.add('tl-gone'); }
   }
 
-  var near = false, running = false;
   function loop() {
     if (!near) { running = false; return; }
     readScroll();
+    pump();
     var diff = target - shown;
     if (Math.abs(diff) > 0.05 && !(mobile.matches && reduced.matches)) {
       shown += diff * (mobile.matches ? 0.18 : 0.09); dirty = true;
@@ -172,6 +188,7 @@
   });
 
   var lastW = window.innerWidth;
+  mobile.addEventListener('change', function () { cursor = 0; pump(); });
   window.addEventListener('resize', function () {
     if (mobile.matches || window.innerWidth !== lastW) { lastW = window.innerWidth; size(); }
     else { measureScroll(); dirty = true; }
@@ -186,8 +203,8 @@
     new IntersectionObserver(function (es) {
       near = es[0].isIntersecting;
       if (near && !running) { running = true; dirty = true; requestAnimationFrame(loop); }
-    }, { rootMargin: '100% 0px' }).observe(section);
+    }, { rootMargin: '30% 0px' }).observe(section);
   } else { near = true; running = true; requestAnimationFrame(loop); }
-  // frames só começam a baixar depois que a página (tela inicial) terminou de carregar
-  if (document.readyState === 'complete') pump(); else window.addEventListener('load', pump);
+  if (pageReady) pump();
+  else window.addEventListener('load', function () { pageReady = true; pump(); });
 })();

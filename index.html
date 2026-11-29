@@ -11,86 +11,51 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="portfolio.css">
 <link rel="stylesheet" href="timeline.css">
+<link rel="stylesheet" href="abertura.css">
+<script src="abertura.js" defer></script>
 </head>
 <body>
 <div class="flow-art" id="flowArt">
 
-<!-- Tela 1: início -->
+<!-- Tela 1: abertura LEIAH -->
 <div class="flow-section" data-flow-section aria-label="Início">
-<div class="flow-inner" data-flow-inner>
-<div class="aa-root" id="root">
-  <div class="aa-shell" id="shell">
-
-    <!-- fundo: manchas desfocadas + órbitas -->
-    <div class="aa-bg" aria-hidden="true">
-      <div class="aa-bg-img"></div>
-      <i class="aa-blob b1"></i><i class="aa-blob b2"></i><i class="aa-blob b3"></i>
-      <svg style="left:42%;top:-30%;width:90cqi;height:90cqi" viewBox="0 0 100 100" fill="none">
-        <g class="aa-orbit-spin"><circle cx="50" cy="50" r="49" stroke="currentColor" stroke-width=".15"/><circle cx="99" cy="50" r=".9" fill="var(--aa-blue)"/></g>
-      </svg>
-      <svg style="left:-22%;top:30%;width:60cqi;height:60cqi" viewBox="0 0 100 100" fill="none">
-        <g class="aa-orbit-spin aa-orbit-spin-r" id="orbit2"><circle cx="50" cy="50" r="49" stroke="currentColor" stroke-width=".2"/></g>
-      </svg>
-    </div>
-
-    <!-- a "tela dentro da tela" (vidro translúcido) -->
-    <main class="aa-glass">
-      <header class="aa-top">
-        <div class="aa-brand">
-          <svg id="logo" class="aa-logo" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" role="img" aria-label="Logo LEIAH">
-            <defs>
-              <mask id="cut" maskUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="140">
-                <rect x="-20" y="-20" width="140" height="140" fill="#fff" stroke="none"/>
-                <g class="aa-logo-arrow aa-rot"><path d="M8 50H86" stroke="#000" stroke-width="5" stroke-linecap="butt" style="transform:translate(0,8px)"/></g>
-              </mask>
-            </defs>
-            <g mask="url(#cut)"><g class="aa-logo-spin">
-              <path d="M14 50a36 36 0 1 0 72 0a36 36 0 1 0-72 0" stroke-width="9"/>
-              <path d="M34.4 34.4A22 22 0 0 0 34.4 65.6" stroke-width="6.5"/>
-              <path d="M65.6 34.4A22 22 0 0 1 65.6 65.6" stroke-width="6.5"/>
-              <path d="M43.5 41V53a6.5 6.5 0 0 0 13 0V41" stroke-width="6.5"/>
-              <path d="M50 41V50" stroke-width="5"/>
-            </g></g>
-            <g class="aa-logo-arrow aa-rot">
-              <path d="M86 50H98" stroke-width="8"/>
-              <path d="M85 38L98 50L85 62" stroke-width="7" stroke-linejoin="round"/>
-            </g>
-          </svg>
-          <span>Leiah</span>
-        </div>
-        <button type="button" class="aa-menu" aria-label="Menu">
-          <svg width="30" height="22" viewBox="0 0 30 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 3h28M1 11h28M1 19h28"/></svg>
-        </button>
-      </header>
-
-      <section class="aa-main">
-        <div class="aa-copy">
-          <div class="aa-head">
-            <h1 class="aa-title">LEIAH<span class="aa-sub">IFCE Maranguape</span></h1>
-          </div>
-          <p>O LEIAH é o Laboratório de Eletrônica, Informática Aplicada e Humanidades do IFCE Campus Maranguape. Um espaço acadêmico e de pesquisa interdisciplinar, que integra o ensino e o desenvolvimento da tecnologia e das ciências exatas (eletrônica e informática) com as ciências humanas e sociais, como ensino de história, memória local e identidade. Serve a pesquisas, atividades de extensão e ao atendimento aos estudantes.</p>
-          <div class="aa-ctas">
-            <button type="button" class="aa-btn aa-btn-solid">Atendimento ao estudante</button>
-            <button type="button" class="aa-btn aa-btn-light">Sobre o laboratório</button>
-          </div>
+<div class="flow-inner leiah-opening" data-flow-inner>
+<div class="ambient" aria-hidden="true"></div>
+    <main class="opening-panel">
+        <div class="backdrop" aria-hidden="true">
+            <img class="photo active" src="assets/abertura/encontro.webp" alt="" fetchpriority="high">
+            <img class="photo photo-bancada" src="assets/abertura/leiahpintado.jpeg" alt="">
+            <img class="photo photo-equipe" src="assets/abertura/equipe.webp" alt="">
         </div>
 
-        <div class="aa-stage">
-          <figure class="aa-head-img"><canvas id="fx" aria-hidden="true"></canvas><img src="leiah-cabeca.png" alt="Silhueta de uma cabeça feita de triângulos coloridos que se desfazem, ligados por uma rede de pontos" width="742" height="757" decoding="async"></figure>
-          <div class="aa-wm" id="wm"><canvas id="cv" aria-hidden="true"></canvas></div>
-        </div>
-      </section>
+        <header class="masthead">
+            <img class="logo" src="assets/abertura/leiah-logo.webp" alt="Logo do LEIAH">
+        </header>
 
-      <footer class="aa-info">
-        <div><b>Foco</b><span>Interdisciplinar</span></div>
-        <div><b>Atendimento</b><span>Terças e quartas</span></div>
-        <div><b>Docente</b><span>Profa. Ana Amélia Rodrigues de Oliveira (História)</span></div>
-      </footer>
+        <div class="lower">
+            <div class="gallery" role="group" aria-label="Controles da galeria de fotos" hidden>
+                <div class="gallery-controls">
+                    <div class="gallery-steps" role="group" aria-label="Escolher imagem">
+                        <button class="step" type="button" aria-label="Encontro no laboratório" aria-pressed="true"></button>
+                        <button class="step" type="button" aria-label="Bancada de eletrônica" aria-pressed="false"></button>
+                        <button class="step" type="button" aria-label="Equipe LEIAH" aria-pressed="false"></button>
+                    </div>
+                    <button class="playback" type="button" aria-label="Pausar apresentação">
+                        <svg class="pause-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5v10m6-10v10"/></svg>
+                        <svg class="play-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m7 5 8 5-8 5z"/></svg>
+                    </button>
+                </div>
+            </div>
+            <h1 class="title">
+                <span class="title-brand">LEIAH</span>
+                <span class="title-expansion">
+                    <span class="title-line">Laboratório de Eletrônica,</span>
+                    <span class="title-line">Informática Aplicada e</span>
+                    <span class="title-accent">Humanidades</span>
+                </span>
+            </h1>
+        </div>
     </main>
-
-  </div>
-  <div class="aa-zoom-wash" aria-hidden="true"></div>
-</div>
 </div><!-- /flow-inner -->
 </div><!-- /flow-section -->
 
@@ -238,7 +203,7 @@
 
 <script src="portfolio.js"></script>
 <script src="techtext.js"></script>
-<!-- GSAP + ScrollTrigger (zoom da tela inicial e transições entre telas) -->
+<!-- GSAP + ScrollTrigger (transições entre telas) -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
 <script src="script.js"></script>
