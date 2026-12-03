@@ -1,0 +1,32 @@
+<div class="holiday-hero" aria-hidden="true">
+    <div class="holiday-branch">
+        {% for n in range(6) %}<i></i>{% endfor %}
+    </div>
+    <div class="holiday-ornaments">
+        {% for tone, icon in [("violet", "mark"), ("ice", "circuit"), ("blue", "star")] %}
+        <div class="holiday-pendant holiday-pendant--{{ tone }}">
+            <span class="holiday-bow"></span>
+            <span class="holiday-cap"></span>
+            <span class="holiday-bauble">
+                {% if icon == "mark" %}
+                <img src="/assets/leiah-mark.png" alt="">
+                {% else %}
+                <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round">
+                    {% if icon == "circuit" %}
+                    <path d="M12 16H7m13 0h5M16 12V7m0 13v5"/>
+                    <rect x="12" y="12" width="8" height="8" rx="1.5"/><circle cx="5" cy="16" r="2"/><circle cx="27" cy="16" r="2"/><circle cx="16" cy="5" r="2"/><circle cx="16" cy="27" r="2"/>
+                    {% else %}
+                    <path d="M16 3v26M5 9.5l22 13M5 22.5l22-13M12 6l4 4 4-4m-8 20 4-4 4 4M6 14l5-1-1-5m16 10-5 1 1 5M6 18l5 1-1 5m16-10-5-1 1-5"/>
+                    {% endif %}
+                </svg>
+                {% endif %}
+            </span>
+        </div>
+        {% endfor %}
+    </div>
+    <svg class="holiday-bank" viewBox="0 0 1200 43" preserveAspectRatio="none">
+        <defs><linearGradient id="holiday-snow-fill" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#e8f5ff"/><stop offset="1" stop-color="#94b4d6" stop-opacity=".64"/></linearGradient></defs>
+        <path d="M0 23Q100 29 215 30T480 27T780 30T1055 23Q1133 15 1200 6V43H0Z" fill="url(#holiday-snow-fill)"/>
+        <path d="M0 23Q100 29 215 30T480 27T780 30T1055 23Q1133 15 1200 6" fill="none" stroke="#f2f9ff" stroke-opacity=".75"/>
+    </svg>
+</div>

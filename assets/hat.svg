@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 64">
+  <defs>
+    <linearGradient id="felt" x1=".18" y1="0" x2=".65" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f16b7f"/><stop offset=".48" stop-color="#c72e51"/><stop offset="1" stop-color="#69132e"/></linearGradient>
+    <linearGradient id="fur" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fff"/><stop offset=".48" stop-color="#e8f2fb"/><stop offset="1" stop-color="#a0b3d1"/></linearGradient>
+    <radialGradient id="pom" cx=".36" cy=".3" r=".68" gradientUnits="objectBoundingBox"><stop stop-color="#fff"/><stop offset=".58" stop-color="#e6effa"/><stop offset="1" stop-color="#a9b8d1"/></radialGradient>
+  </defs>
+  <path d="M11 44C15 31 20 12 38 8c18-4 26 9 40 25l-8 5-18-14 3 22Z" fill="url(#felt)" stroke="#7f1d39"/>
+  <path d="M18 32C25 15 33 11 43 12M51 24l-5 17" fill="none" stroke="#ffb6c3" stroke-linecap="round" opacity=".34"/>
+  <path d="M12 41q15-6 39-4 7 0 7 7l1 5q0 5-6 6-19-2-40 3-6 1-7-5t6-12Z" fill="url(#fur)"/>
+  <circle cx="78" cy="37" r="10" fill="url(#pom)"/>
+</svg>

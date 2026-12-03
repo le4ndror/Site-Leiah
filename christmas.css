@@ -1,0 +1,52 @@
+/* Decor only: no overlay captures a click or changes the opening layout. */
+.winter,.holiday-hero{pointer-events:none;overflow:hidden}
+.winter{position:fixed;inset:0;z-index:9999;background:radial-gradient(ellipse at top left,#b9dfff12,transparent 27%),radial-gradient(ellipse at bottom right,#b9dfff0b,transparent 20%)}
+.flake{position:absolute;top:-10px;left:var(--x);width:var(--size);height:var(--size);border-radius:50%;background:#e9f6ff;box-shadow:0 0 4px #d2efff49;opacity:var(--alpha);animation:holiday-fall var(--time) linear var(--delay) infinite}
+.flake:nth-child(3n){filter:blur(.65px);box-shadow:none}
+.holiday-hero{position:absolute;inset:0;z-index:2}
+.holiday-branch{position:absolute;top:-2px;left:-6px;width:clamp(130px,19vw,265px);aspect-ratio:250/135;background:url(/assets/garland.svg) no-repeat center/contain;transform-origin:4% 2%;animation:holiday-branch 8s ease-in-out infinite}
+.holiday-branch i{position:absolute;left:var(--left);top:var(--top);width:4px;aspect-ratio:1;border-radius:50%;background:#ffe5b6;box-shadow:0 0 5px 1px #ffc67f99;animation:holiday-led 4.2s ease-in-out var(--delay) infinite alternate}
+.holiday-branch i:nth-child(1){--left:12%;--top:60%;--delay:-1s}
+.holiday-branch i:nth-child(2){--left:28%;--top:48%;--delay:-3s}
+.holiday-branch i:nth-child(3){--left:40%;--top:28%;--delay:-.5s}
+.holiday-branch i:nth-child(4){--left:55%;--top:14%;--delay:-2s}
+.holiday-branch i:nth-child(5){--left:67%;--top:26%;--delay:-4s}
+.holiday-branch i:nth-child(6){--left:80%;--top:13%;--delay:-3s}
+.holiday-branch i:nth-child(even){background:#d7eeff;box-shadow:0 0 6px 1px #a4caffb3}
+.holiday-ornaments{position:absolute;inset:0 clamp(24px,5vw,88px) auto auto;display:flex;align-items:flex-start;gap:clamp(10px,1.1vw,20px);--ball:clamp(48px,6vw,91px);--string:clamp(54px,11vh,112px)}
+.holiday-pendant{display:grid;justify-items:center;grid-template-rows:var(--string) auto;width:var(--ball);position:relative;transform-origin:50% 0;animation:holiday-swing 7.5s ease-in-out -1.2s infinite;--shell:#15224d;--shine:#a2beee;--core:#405da3;--symbol:#e1efff}
+.holiday-pendant::before{content:"";width:1px;height:100%;background:linear-gradient(90deg,#786954,#e4c99a);box-shadow:0 0 1px #f4ddac}
+.holiday-pendant--violet{--shell:#1a143c;--shine:#c6b1fa;--core:#6b4a9d;--string:clamp(48px,9vh,86px)}
+.holiday-pendant--ice{--shell:#7798ba;--shine:#f4f9ff;--core:#becfea;--symbol:#1d355f;--string:clamp(68px,14vh,134px);animation-duration:8.8s;animation-delay:-3s}
+.holiday-pendant--blue{animation-duration:7.9s;animation-delay:-5s}
+.holiday-cap{position:absolute;top:calc(var(--string) - var(--ball)*.04);width:18%;height:calc(var(--ball)*.14);border-radius:3px 3px 1px 1px;background:repeating-linear-gradient(90deg,#97713b55 0 1px,transparent 1px 4px),linear-gradient(90deg,#ac7942,#ffe6ad 35%,#bc8044 70%,#efcb83);z-index:1}
+.holiday-bow{position:absolute;top:calc(var(--string) - var(--ball)*.18);width:42%;height:calc(var(--ball)*.15);z-index:2;background:radial-gradient(ellipse at 50% 72%,#e3869f 0 12%,#9c284b 15% 23%,transparent 25%);filter:drop-shadow(0 1px 1px #43132988)}
+.holiday-bow::before,.holiday-bow::after{content:"";position:absolute;top:0;width:51%;height:82%;background:linear-gradient(150deg,#f38699,#9f304e 60%,#59162e);border-radius:62% 90% 12% 80%;transform:rotate(22deg)}
+.holiday-bow::after{right:0;transform:scaleX(-1) rotate(22deg)}
+.holiday-bauble{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:1;margin-top:8%;border-radius:50%;color:var(--symbol);background:radial-gradient(ellipse at 29% 23%,#fff9 0,transparent 19%),radial-gradient(ellipse at 73% 84%,var(--shine) -25%,transparent 43%),radial-gradient(circle at 39% 34%,var(--core),var(--shell) 68%);box-shadow:inset 0 0 2px 1px var(--shine),inset 0 -2px 8px var(--shine),0 5px 13px #06091545}
+.holiday-bauble::after{content:"";position:absolute;inset:6%;border-radius:50%;border:1px solid transparent;border-left-color:#f1f6ff69;transform:rotate(32deg)}
+.holiday-bauble svg,.holiday-bauble img{width:54%;height:54%;object-fit:contain;filter:drop-shadow(0 2px 2px #111d4745)}
+.holiday-bank{position:absolute;bottom:-1px;left:0;width:100%;height:clamp(12px,2.4vw,33px);opacity:.84}
+.christmas .title-brand::before,.christmas .foot strong::after{content:"";position:absolute;top:0;left:0;transform:translate(-18%,-54%) rotate(-18deg);transform-origin:40% 85%;width:.34em;aspect-ratio:90/64;background:url(/assets/hat.svg) center/contain no-repeat;filter:drop-shadow(0 3px 3px #080b1663);pointer-events:none;animation:holiday-hat 5.6s ease-in-out infinite alternate}
+.christmas .foot strong,.christmas .jk .contact-btn,.christmas .admin-link,.christmas .leiah-opening .playback{position:relative}
+.christmas .foot strong::after{width:1.5em}
+.christmas :is(.jk .contact-btn,.admin-link,.leiah-opening .playback)::before{content:"";pointer-events:none;position:absolute;inset:-5px 2px auto;height:15px;background:url(/assets/frost.svg) center/100% 100% no-repeat;filter:drop-shadow(0 1px 2px #8bd6ff74);animation:holiday-ice 6s ease-in-out infinite alternate}
+.christmas .admin-link{display:inline-block;margin-top:.6rem;padding:.2rem .4rem}
+.christmas .admin-link::before{inset:-4px 0 auto;height:10px}
+.christmas .leiah-opening .playback::before{height:10px}
+.christmas .jk .card,.christmas .tl-card{box-shadow:inset 0 1px 1px #d0f2ff86,inset 0 8px 18px -13px #a7dfff}
+@keyframes holiday-fall{0%{transform:translate(0,0)}37%{transform:translate(var(--drift),39vh)}73%{transform:translate(calc(var(--drift)*-.25),76vh)}100%{transform:translate(var(--drift),104vh)}}
+@keyframes holiday-swing{0%,100%{transform:rotate(-3.8deg)}50%{transform:rotate(3.8deg)}}
+@keyframes holiday-led{to{opacity:.49}}
+@keyframes holiday-branch{50%{transform:rotate(1.4deg)}}
+@keyframes holiday-hat{to{transform:translate(-18%,-54%) rotate(-13deg)}}
+@keyframes holiday-ice{to{filter:drop-shadow(0 1px 3px #a8e7ffbd)}}
+@media(max-width:600px){
+    .holiday-ornaments{right:14px;gap:8px;--ball:39px;--string:30px}
+    .holiday-pendant--violet{--string:25px}.holiday-pendant--ice{--string:47px}
+    .holiday-pendant--violet{display:none}
+    .holiday-branch{width:118px;opacity:.84}
+    .flake:nth-child(even){display:none}
+}
+@media(max-height:560px){.holiday-ornaments{--ball:40px;--string:22px}.holiday-pendant--violet{--string:15px}.holiday-pendant--ice{--string:32px}}
+@media(prefers-reduced-motion:reduce){.winter *,.holiday-hero *,.christmas .title-brand::before,.christmas .foot strong::after,.christmas :is(.jk .contact-btn,.admin-link,.leiah-opening .playback)::before{animation:none}.flake{display:none}}

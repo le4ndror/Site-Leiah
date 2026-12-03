@@ -1,0 +1,5 @@
+<div class="winter" aria-hidden="true">
+    {% for n in range(25) %}
+    <i class="flake" style="--x:{{ (n*37+4)%100 }}%;--size:{{ 2+n%4 }}px;--time:{{ 11+n%9 }}s;--delay:-{{ (n*17)%29 }}s;--drift:{{ (n*19)%78-34 }}px;--alpha:{{ 0.24+(n%5)*0.11 }}"></i>
+    {% endfor %}
+</div>
