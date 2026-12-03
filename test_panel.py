@@ -1,8 +1,10 @@
 import os
 import tempfile
 import unittest
+from io import BytesIO
 from pathlib import Path
 from unittest.mock import patch
+from PIL import Image
 from setup_root import derive
 
 
@@ -25,6 +27,7 @@ class PanelTest(unittest.TestCase):
                 self.assertEqual(submit("login", user="root", password="wrong").status_code, 401)
                 self.assertEqual(submit("login", user="root", password="test-password").status_code, 303)
                 client.get("/admin")
+                self.check_project_links(backend, client)
                 self.assertEqual(submit("christmas").status_code, 303)
                 visitor = backend.app.test_client()
                 holiday = visitor.get("/").data
@@ -69,3 +72,39 @@ class PanelTest(unittest.TestCase):
                 self.assertEqual(submit("login", password="no").status_code, 429)
                 self.assertEqual(client.get("/assets/../app.py").status_code, 404)
                 self.assertEqual(client.get("/.secrets/root.hash").status_code, 404)
+
+    def check_project_links(self, backend, client):
+        visitor = backend.app.test_client()
+        homepage = visitor.get("/").data
+        self.assertEqual(homepage.count(b'class="project-link-card"'), 5)
+        self.assertLess(homepage.index(b'id="links"'), homepage.index(b'id="projetos"'))
+        self.assertLess(homepage.index(b'id="projetos"'), homepage.index(b'id="eixos"'))
+        self.assertEqual(visitor.get("/admin/links").status_code, 302)
+        self.assertEqual(visitor.post("/admin/links", data={"action": "save"}).status_code, 403)
+        self.assertEqual(client.post("/admin/links", data={"action": "save"}).status_code, 403)
+
+        with client.session_transaction() as session:
+            csrf = session["csrf"]
+        fields = dict(action="save", csrf=csrf, name="Projeto <novo>",
+                      url="https://example.org/demo", description="Descrição de teste")
+        self.assertEqual(client.post("/admin/links", data={**fields, "url": "javascript:alert(1)"}).status_code, 400)
+        self.assertEqual(client.post("/admin/links", data={
+            **fields, "logo": (BytesIO(b"<svg/>"), "logo.png")
+        }).status_code, 400)
+        image = BytesIO()
+        Image.new("RGB", (480, 240)).save(image, "PNG")
+        image.seek(0)
+        self.assertEqual(client.post("/admin/links", data={**fields, "logo": (image, "logo.png")}).status_code, 303)
+        self.assertIn(b"Projeto &lt;novo&gt;", visitor.get("/").data)
+        self.assertIn(b"Logo atual", client.get("/admin/links/6").data)
+        with visitor.get("/project-logos/6") as response:
+            self.assertEqual(response.mimetype, "image/webp")
+            with Image.open(BytesIO(response.data)) as normalized:
+                self.assertEqual(normalized.size, (384, 192))
+        self.assertEqual(client.post("/admin/links/6", data={**fields, "name": "Novo título"}).status_code, 303)
+        self.assertIn("Novo título".encode(), visitor.get("/").data)
+        self.assertEqual(client.post("/admin/links/6", data=dict(action="delete", csrf=csrf)).status_code, 400)
+        self.assertEqual(client.post("/admin/links/6", data=dict(
+            action="delete", csrf=csrf, confirm_delete="yes")).status_code, 303)
+        self.assertEqual(visitor.get("/").data.count(b'class="project-link-card"'), 5)
+        self.assertEqual(visitor.get("/project-logos/6").status_code, 404)

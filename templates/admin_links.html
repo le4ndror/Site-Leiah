@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Links · Painel LEIAH</title><link rel="stylesheet" href="/admin.css"></head>
+<body><main class="link-manager">
+<a href="{{ url_for('admin_links') if link_id else url_for('admin') }}">← {{ 'Todos os links' if link_id else 'Voltar ao painel' }}</a>
+<section>
+  <small>LEIAH / PROJETOS</small>
+  <h1>{{ 'Editar link' if link_id else 'Links dos projetos' }}</h1>
+  {% if request.args.get('saved') == 'ok' %}<p role="status">Link publicado.</p>{% elif request.args.get('saved') == 'deleted' %}<p role="status">Link excluído.</p>{% endif %}
+  {% if error %}<p role="alert">{{ error }}</p>{% endif %}
+  <form method="post" enctype="multipart/form-data">
+    <input type="hidden" name="csrf" value="{{ session.csrf }}">
+    <fieldset>
+      <legend>{{ 'Dados do projeto' if link_id else 'Adicionar novo link' }}</legend>
+      <label>Nome do projeto<input name="name" required maxlength="100" value="{{ fields.name if fields else '' }}"></label>
+      <label>Endereço do projeto<input name="url" type="url" required maxlength="2048" placeholder="https://" value="{{ fields.url if fields else '' }}"></label>
+      <label>Descrição<textarea name="description" rows="4" required maxlength="600">{{ fields.description if fields else '' }}</textarea></label>
+      {% if link_id and fields.has_logo %}
+      <img class="manage-logo" src="{{ url_for('project_logo', link_id=link_id) }}" alt="Logo atual">
+      <label class="check-label"><input type="checkbox" name="remove_logo" value="yes"> Remover a logo atual</label>
+      {% endif %}
+      <label>Logo do projeto (opcional)<input type="file" name="logo" accept="image/png,image/jpeg,image/webp" aria-describedby="logo-help"></label>
+      <p id="logo-help">PNG, JPEG ou WebP, até 2 MB. A logo é exibida em círculo; se não enviar uma, usamos a marca do LEIAH.</p>
+      <button name="action" value="save">{{ 'Salvar alterações' if link_id else 'Adicionar link' }}</button>
+    </fieldset>
+  </form>
+  {% if link_id %}
+  <details><summary>Excluir link</summary><form method="post">
+    <input type="hidden" name="csrf" value="{{ session.csrf }}">
+    <p>O cartão e sua logo sairão do site.</p>
+    <label class="check-label"><input type="checkbox" name="confirm_delete" value="yes" required> Confirmo a exclusão</label>
+    <button class="danger" name="action" value="delete">Excluir definitivamente</button>
+  </form></details>
+  {% else %}
+  <h2>Links publicados</h2>
+  {% if links %}<ul class="manage-list">
+    {% for link in links %}<li><span>{{ link.name }}</span><a href="{{ url_for('admin_links', link_id=link.id) }}" aria-label="Editar ou excluir {{ link.name }}">Editar ou excluir →</a></li>{% endfor %}
+  </ul>{% else %}<p>Nenhum link cadastrado.</p>{% endif %}
+  {% endif %}
+</section></main></body></html>

@@ -1,15 +1,13 @@
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 
-/* =====================================================================
-   Transições entre telas (scroll)
-   Cada tela fica dentro de um [data-flow-section]. A tela seguinte entra
-   com fade por cima da anterior, que fica fixada atrás.
-   ===================================================================== */
-.flow-art{width:100%;overflow-x:clip}
+/* As telas anteriores ficam presas pelo fim; a próxima mantém a rolagem
+   nativa e passa por cima. Overflow clip preserva o sticky da linha do tempo. */
+.flow-art{width:100%;overflow-x:clip;background:#08041c;isolation:isolate}
 .flow-section{position:relative;width:100%;overflow:clip}
+.flow-section:nth-child(2){z-index:1;background:#08041c}
+.flow-section:nth-child(3){z-index:2;background:#060313}
 .flow-inner{position:relative;width:100%}
-
-@media (width < 960px){
-  .flow-art{background:#08041c}
+@media (prefers-reduced-motion: no-preference){
+  .flow-section.flow-hold{position:sticky;top:min(0px,calc(100svh - var(--flow-height,100svh)))}
 }

@@ -1,0 +1,14 @@
+{% if links %}
+<div class="project-link-grid">
+  {% for link in links %}
+  <article class="project-link-card">
+    <img class="project-link-logo" src="{{ url_for('project_logo', link_id=link.id) if link.has_logo else '/assets/leiah-mark.png' }}" width="68" height="68" loading="lazy" alt="">
+    <h3>{{ link.name }}</h3>
+    <p>{{ link.description }}</p>
+    <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer" aria-label="Acessar {{ link.name }} (nova aba)">Acessar projeto <span aria-hidden="true">↗</span></a>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<p class="project-links-empty">Nenhum link publicado por enquanto.</p>
+{% endif %}

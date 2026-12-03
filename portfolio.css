@@ -452,3 +452,28 @@
 @media (prefers-reduced-motion: reduce) {
   .jk .fade,.jk .fade.in{opacity:1;transform:none;transition:none}
 }
+
+/* Project directory: cards grow to fill the available columns. */
+.jk .project-link-grid{width:min(100%,68rem);margin:2.5rem auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15.5rem),1fr));gap:1rem}
+.jk .project-link-card{display:flex;flex-direction:column;align-items:flex-start;gap:.8rem;min-width:0;overflow-wrap:anywhere;padding:clamp(1rem,2.6vw,1.6rem);border:1px solid #d8dbe8;border-radius:22px;background:linear-gradient(145deg,#f6f7fc,#fff 62%);color:#17132f;box-shadow:0 4px 14px #160b3310}
+.jk .project-link-logo{width:68px;height:68px;border-radius:50%;border:1px solid #dadbea;object-fit:contain;padding:5px;background:#fff}
+.jk .project-link-card h3{font-size:1.28rem;line-height:1.2}
+.jk .project-link-card p{color:#4b465e;flex:1;line-height:1.5}
+.jk .project-link-card a{display:inline-flex;gap:.5rem;align-items:center;background:#171038;color:#fff;padding:.5rem .9rem;border-radius:50px;font-size:.92rem}
+.jk .project-link-card a:hover{text-decoration:underline}
+.jk .project-link-card a:focus-visible{outline:3px solid #443b9c;outline-offset:3px}
+.jk .project-links-empty{text-align:center;color:#4b465e}
+
+@media (width < 960px){
+  .jk .about-more,.jk .stats,.jk .holiday-lab{min-width:0}
+  .jk .project-link-grid{margin-top:1.25rem;gap:.75rem}
+  .jk .project-link-card a{min-height:44px}
+  .jk .stat span,.jk .service-desc,.jk .card-name,.jk .pn p{overflow-wrap:anywhere}
+  .jk .stats>.stat{min-width:0}
+}
+@media (max-width:560px){
+  .jk .card-head{width:100%}
+  .jk .card-top .live-btn{align-self:flex-start}
+  .jk .project-link-grid{grid-template-columns:minmax(0,1fr)}
+  .jk .project-link-card p{font-size:.95rem}
+}

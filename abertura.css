@@ -258,3 +258,10 @@
 @media (prefers-reduced-motion: reduce) {
     .leiah-opening .photo { transition: none; }
 }
+
+@media (max-width:420px){
+    .leiah-opening .title-brand{font-size:clamp(3.25rem,19vw,5.6rem)}
+    .leiah-opening .title-expansion{max-width:100%;overflow-wrap:anywhere}
+    .leiah-opening .gallery-controls{gap:4px}
+    .leiah-opening .gallery .step{width:36px}
+}
