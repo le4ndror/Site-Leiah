@@ -1,0 +1,18 @@
+<div class="holiday-lab-frame" aria-hidden="true">
+    {% for edge, count in [('top', 10), ('left', 11), ('right', 11)] %}
+    <div class="holiday-lab-pine holiday-lab-pine--{{ edge }}">
+        {% for n in range(count) %}
+        <i style="--offset:{{ (n*17+edge|length*3)%23-11 }}%;--delay:-{{ ((n*13+edge|length)%23)/4 }}s"></i>
+        {% endfor %}
+        {% for n in range(7 if edge == 'top' else 8) %}
+        <span class="holiday-lab-snowcap" style="--along:{{ 5+n*(13 if edge == 'top' else 12) }}%;--across:{{ 24+(n*17+edge|length)%46 }}%;--patch:{{ 20+(n*13)%32 }}%;--settle:{{ 1+(n*7+edge|length)%11 }}s"></span>
+        {% endfor %}
+    </div>
+    {% endfor %}
+    <div class="holiday-lab-flurry">
+        {% for n in range(13) %}
+        <b style="--x:{{ 4+(n*37)%91 }}%;--drift:{{ (n*13)%22-11 }}px;--fall:{{ 2.5+(n%5)*0.5 }}s;--start:{{ (n*7)%17*0.4 }}s"></b>
+        {% endfor %}
+    </div>
+</div>
+<script src="/christmas-lab.js" defer></script>

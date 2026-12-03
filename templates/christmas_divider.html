@@ -1,0 +1,9 @@
+<div class="holiday-divider" aria-hidden="true">
+    <svg class="holiday-divider-wave" viewBox="0 0 1200 64" preserveAspectRatio="none">
+        <path d="M0 14 Q150 47 300 30 T600 15 T900 39 T1200 49" fill="none" stroke="#5f4726" stroke-width="2.2" vector-effect="non-scaling-stroke"/>
+        <path d="M0 13 Q150 44 300 29 T600 14 T900 38 T1200 48" fill="none" stroke="#c49a50" stroke-width=".75" vector-effect="non-scaling-stroke"/>
+    </svg>
+    {% for x, y in [(3,20),(8,26),(13,32),(18,34),(23,33),(28,29),(33,23),(38,17),(43,13),(48,12),(53,15),(58,20),(63,27),(68,34),(73,39),(78,44),(83,48),(88,51),(93,52),(98,51)] %}
+    <i style="--x:{{ x }}%;--y:{{ (y+4)*100/64 }}%;--phase:-{{ ((loop.index*13)%19)/4 }}s"></i>
+    {% endfor %}
+</div>

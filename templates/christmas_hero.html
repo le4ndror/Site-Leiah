@@ -2,25 +2,20 @@
     <div class="holiday-branch">
         {% for n in range(6) %}<i></i>{% endfor %}
     </div>
+    <div class="holiday-rim">
+        {% for edge, count in [('top', 16), ('right', 9), ('bottom', 17), ('left', 9)] %}
+        <div class="holiday-wire holiday-wire--{{ edge }}">
+            {% for n in range(count) %}
+            <i style="--along:{{ 4 + n * 92 / (count - 1) }}%;--dip:{{ 4 + (n*7 + edge|length)%9 }}px;--tilt:{{ ((n*13)%39)-19 }}deg;--phase:-{{ ((n*11+edge|length)%19)/4 }}s"></i>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </div>
     <div class="holiday-ornaments">
-        {% for tone, icon in [("violet", "mark"), ("ice", "circuit"), ("blue", "star")] %}
-        <div class="holiday-pendant holiday-pendant--{{ tone }}">
+        {% for bell in ["short", "long", "medium"] %}
+        <div class="holiday-pendant holiday-pendant--{{ bell }}">
             <span class="holiday-bow"></span>
-            <span class="holiday-cap"></span>
-            <span class="holiday-bauble">
-                {% if icon == "mark" %}
-                <img src="/assets/leiah-mark.png" alt="">
-                {% else %}
-                <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round">
-                    {% if icon == "circuit" %}
-                    <path d="M12 16H7m13 0h5M16 12V7m0 13v5"/>
-                    <rect x="12" y="12" width="8" height="8" rx="1.5"/><circle cx="5" cy="16" r="2"/><circle cx="27" cy="16" r="2"/><circle cx="16" cy="5" r="2"/><circle cx="16" cy="27" r="2"/>
-                    {% else %}
-                    <path d="M16 3v26M5 9.5l22 13M5 22.5l22-13M12 6l4 4 4-4m-8 20 4-4 4 4M6 14l5-1-1-5m16 10-5 1 1 5M6 18l5 1-1 5m16-10-5-1 1-5"/>
-                    {% endif %}
-                </svg>
-                {% endif %}
-            </span>
+            <img class="holiday-bell" src="/assets/holiday-bell.svg" alt="">
         </div>
         {% endfor %}
     </div>

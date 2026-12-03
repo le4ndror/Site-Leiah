@@ -47,7 +47,10 @@ def home():
         html = (html.replace("<!-- seasonal stylesheet -->", '<link rel="stylesheet" href="/christmas.css">')
                 .replace("<body>", '<body class="christmas">')
                 .replace("<!-- seasonal -->", render_template("christmas.html"))
-                .replace("<!-- seasonal hero -->", render_template("christmas_hero.html")))
+                .replace("<!-- seasonal hero -->", render_template("christmas_hero.html"))
+                .replace("<!-- seasonal divider -->", render_template("christmas_divider.html"))
+                .replace("<!-- seasonal lab start -->", '<div class="holiday-lab">' + render_template("christmas_lab.html"))
+                .replace("<!-- seasonal lab end -->", "</div>"))
     return html
 
 
