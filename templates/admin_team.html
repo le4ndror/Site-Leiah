@@ -1,0 +1,61 @@
+{% extends 'admin_base.html' %}
+{% block title %}Equipe · Painel root{% endblock %}
+{% block content %}
+<main class="manager">
+  <a class="back-link" href="{{ url_for('admin_team') if member_id else url_for('admin') }}">← {{ 'Voltar à lista' if member_id else 'Voltar ao painel' }}</a>
+  <header class="manager-heading">
+    <p class="kicker">LEIAH / Pessoas</p>
+    <h1>{{ 'Editar perfil' if member_id else 'Equipe' }}<span>.</span></h1>
+    <p>Gerencie os perfis de professores e alunos exibidos na <a href="{{ url_for('home') }}#equipe">seção Equipe do site</a>.</p>
+  </header>
+  {% if request.args.get('saved') == 'ok' %}<p class="notice" role="status">Perfil publicado no site.</p>{% elif request.args.get('saved') == 'deleted' %}<p class="notice" role="status">Perfil removido do site.</p>{% endif %}
+  <div class="manager-grid{% if member_id %} manager-grid--edit{% endif %}">
+    <section class="admin-surface" aria-labelledby="editor-title">
+      <h2 id="editor-title">{{ 'Dados do perfil' if member_id else 'Adicionar participante' }}</h2>
+      <p class="muted">Apenas nome e grupo são obrigatórios. Publique fotos e dados pessoais somente com a autorização necessária.</p>
+      {% if error %}<p class="notice" role="alert">{{ error }}</p>{% endif %}
+      <form method="post" enctype="multipart/form-data">
+        <input type="hidden" name="csrf" value="{{ session.csrf }}">
+        <label>Nome<input name="name" required maxlength="100" value="{{ fields.name if fields else '' }}"></label>
+        <label>Grupo<select name="category" required>
+          <option value="">Selecione um grupo</option>
+          {% for key, title in groups.items() %}<option value="{{ key }}"{% if fields and fields.category == key %} selected{% endif %}>{{ title }}</option>{% endfor %}
+        </select></label>
+        <label>Cargo ou curso<input name="role" maxlength="160" value="{{ fields.role if fields else '' }}" placeholder="Ex.: Técnico Integrado em Informática"></label>
+        <label>Descrição<textarea name="description" rows="4" maxlength="1200">{{ fields.description if fields else '' }}</textarea></label>
+        <label>Perfil no GitHub<input name="github_url" type="url" maxlength="2048" value="{{ fields.github_url if fields else '' }}" placeholder="https://github.com/usuario"></label>
+        <label>Link complementar<input name="website_url" type="url" maxlength="2048" value="{{ fields.website_url if fields else '' }}" placeholder="https://"></label>
+        {% if member_id and fields.has_photo %}
+          <img class="manage-photo" src="{{ url_for('team_photo', member_id=member_id) }}" alt="Foto atual">
+          <label class="check-label"><input type="checkbox" name="remove_photo" value="yes"> Remover a foto atual se não enviar outra</label>
+        {% endif %}
+        <label>Foto de perfil<input type="file" name="photo" accept="image/png,image/jpeg,image/webp" aria-describedby="photo-help"></label>
+        <p class="muted" id="photo-help">PNG, JPEG ou WebP, até 2 MB. Sem foto, o cartão mostra as iniciais.</p>
+        <button name="action" value="save">{{ 'Salvar alterações' if member_id else 'Publicar perfil' }}</button>
+      </form>
+      {% if member_id %}
+        <details class="remove-panel"><summary>Excluir perfil</summary><form method="post">
+          <input type="hidden" name="csrf" value="{{ session.csrf }}">
+          <p>O cartão e a foto serão removidos do site.</p>
+          <label class="check-label"><input type="checkbox" name="confirm_delete" value="yes" required> Confirmo a exclusão</label>
+          <button class="danger" name="action" value="delete">Excluir definitivamente</button>
+        </form></details>
+      {% endif %}
+    </section>
+    {% if not member_id %}
+      <section class="admin-surface" aria-labelledby="published-title">
+        <h2 id="published-title">Perfis publicados</h2>
+        {% for key, title in groups.items() %}
+          {% set entries = members | selectattr('category', 'equalto', key) | list %}
+          <h3>{{ title }}</h3>
+          {% if entries %}<ul class="manage-list">
+            {% for member in entries %}
+              <li><span>{{ member.name }}</span><a href="{{ url_for('admin_team', member_id=member.id) }}" aria-label="Editar perfil de {{ member.name }}">Editar →</a></li>
+            {% endfor %}
+          </ul>{% else %}<p class="muted">Nenhum perfil neste grupo.</p>{% endif %}
+        {% endfor %}
+      </section>
+    {% endif %}
+  </div>
+</main>
+{% endblock %}

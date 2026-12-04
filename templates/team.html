@@ -1,0 +1,53 @@
+<div class="team-directory">
+  {% for key, title in groups.items() %}
+    {% set entries = members | selectattr('category', 'equalto', key) | list %}
+    <section class="team-group team-group--{{ key }}" aria-labelledby="team-{{ key }}" data-team-rail>
+      <header class="team-rail-heading">
+        <h3 class="sr-only" id="team-{{ key }}">{{ title }}</h3>
+        {% if entries %}<div class="team-rail-controls" hidden>
+          <button type="button" data-scroll="-1" aria-label="Crachás anteriores" aria-controls="team-rail-{{ key }}">←</button>
+          <button type="button" data-scroll="1" aria-label="Próximos crachás" aria-controls="team-rail-{{ key }}">→</button>
+        </div>{% endif %}
+      </header>
+      <div class="team-rail" id="team-rail-{{ key }}" role="region" aria-labelledby="team-{{ key }}"{% if entries %} tabindex="0"{% endif %}>
+        {% if entries %}
+        <ul class="team-hangers">
+          {% for member in entries %}
+          <li class="team-hanger" style="--drop:{{ (loop.index0 * 13) % 27 }}px;--rest:{{ -2 if loop.index0 % 2 == 0 else 2 }}deg">
+            <div class="team-lanyard">
+              <div class="team-hardware" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="team-badge">
+                <button class="team-card" type="button" aria-controls="team-profile-{{ member.id }}" aria-expanded="false">
+                  <span class="team-brand">LEIAH <span>· IFCE</span></span>
+                  {% if member.has_photo %}
+                  <img class="team-avatar" src="{{ url_for('team_photo', member_id=member.id) }}" alt="" width="384" height="384" loading="lazy" decoding="async">
+                  {% else %}
+                  {% set words = member.name.split() %}
+                  <span class="team-avatar team-initials" aria-hidden="true">{{ words[0][0] }}{{ words[-1][0] if words | length > 1 }}</span>
+                  {% endif %}
+                  <strong>{{ member.name }}</strong>
+                  {% if member.role %}<span class="team-front-role">{{ member.role }}</span>{% endif %}
+                </button>
+                <div class="team-profile" id="team-profile-{{ member.id }}">
+                  <div class="team-back-head"><span>PERFIL / LEIAH</span><button class="team-close" type="button" aria-label="Voltar à frente do crachá de {{ member.name }}">↶</button></div>
+                  <div class="team-bio" role="region" aria-label="Informações de {{ member.name }}" tabindex="0">
+                    <h4>{{ member.name }}</h4>
+                    {% if member.role %}<p class="team-role">{{ member.role }}</p>{% endif %}
+                    {% if member.description %}<p>{{ member.description }}</p>{% endif %}
+                    {% if not (member.role or member.description or member.github_url or member.website_url) %}<p>Sem detalhes adicionais.</p>{% endif %}
+                    <div class="team-profile-links">
+                      {% if member.github_url %}<a href="{{ member.github_url }}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>{% endif %}
+                      {% if member.website_url %}<a href="{{ member.website_url }}" target="_blank" rel="noopener noreferrer">Link complementar ↗</a>{% endif %}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}<p class="team-empty">Nenhum crachá publicado neste grupo.</p>{% endif %}
+      </div>
+    </section>
+  {% endfor %}
+</div>

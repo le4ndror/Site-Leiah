@@ -1,9 +1,9 @@
-<!doctype html>
-<html lang="pt-BR">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Links · Painel LEIAH</title><link rel="stylesheet" href="/admin.css"></head>
-<body><main class="link-manager">
-<a href="{{ url_for('admin_links') if link_id else url_for('admin') }}">← {{ 'Todos os links' if link_id else 'Voltar ao painel' }}</a>
-<section>
+{% extends 'admin_base.html' %}
+{% block title %}Links · Painel root{% endblock %}
+{% block content %}
+<main class="link-manager">
+<a class="back-link" href="{{ url_for('admin_links') if link_id else url_for('admin') }}">← {{ 'Todos os links' if link_id else 'Voltar ao painel' }}</a>
+<section class="admin-surface manager-heading">
   <small>LEIAH / PROJETOS</small>
   <h1>{{ 'Editar link' if link_id else 'Links dos projetos' }}</h1>
   {% if request.args.get('saved') == 'ok' %}<p role="status">Link publicado.</p>{% elif request.args.get('saved') == 'deleted' %}<p role="status">Link excluído.</p>{% endif %}
@@ -25,7 +25,7 @@
     </fieldset>
   </form>
   {% if link_id %}
-  <details><summary>Excluir link</summary><form method="post">
+  <details class="remove-panel"><summary>Excluir link</summary><form method="post">
     <input type="hidden" name="csrf" value="{{ session.csrf }}">
     <p>O cartão e sua logo sairão do site.</p>
     <label class="check-label"><input type="checkbox" name="confirm_delete" value="yes" required> Confirmo a exclusão</label>
@@ -37,4 +37,5 @@
     {% for link in links %}<li><span>{{ link.name }}</span><a href="{{ url_for('admin_links', link_id=link.id) }}" aria-label="Editar ou excluir {{ link.name }}">Editar ou excluir →</a></li>{% endfor %}
   </ul>{% else %}<p>Nenhum link cadastrado.</p>{% endif %}
   {% endif %}
-</section></main></body></html>
+</section></main>
+{% endblock %}

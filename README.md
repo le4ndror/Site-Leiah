@@ -2,6 +2,12 @@
 
 O site e o painel Python rodam na mesma origem. O tema original vem ativo. Pelo link **Acesso administrativo** no rodapé, entre como `root` e ative o Natal; a escolha vale para todos na próxima abertura ou atualização da página. No mesmo painel é possível restaurar o original. O SQLite fica no volume `site_data` (não use `docker compose down -v` se quiser preservá-lo).
 
+## Gerenciar a equipe
+
+No rodapé, abra **Acesso administrativo**, entre como `root` e selecione **Gerenciar equipe**. Cadastre o nome e escolha **Professores** ou **Alunos**. Você também pode adicionar foto, cargo ou curso, descrição, perfil no GitHub e link complementar. Para alterar ou excluir um perfil, use **Editar** na lista de perfis publicados.
+
+As alterações aparecem na seção **Equipe**. Fotos e links são públicos; publique-os somente com a autorização necessária. A atualização cria a tabela automaticamente no SQLite e importa, uma única vez, os professores que já apareciam no site.
+
 ## Servidor com Git, Python 3 e Docker Compose
 
 Depois de enviar estas alterações ao GitHub, execute no servidor:

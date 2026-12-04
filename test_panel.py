@@ -28,6 +28,7 @@ class PanelTest(unittest.TestCase):
                 self.assertEqual(submit("login", user="root", password="test-password").status_code, 303)
                 client.get("/admin")
                 self.check_project_links(backend, client)
+                self.check_team(backend, client)
                 self.assertEqual(submit("christmas").status_code, 303)
                 visitor = backend.app.test_client()
                 holiday = visitor.get("/").data
@@ -108,3 +109,53 @@ class PanelTest(unittest.TestCase):
             action="delete", csrf=csrf, confirm_delete="yes")).status_code, 303)
         self.assertEqual(visitor.get("/").data.count(b'class="project-link-card"'), 5)
         self.assertEqual(visitor.get("/project-logos/6").status_code, 404)
+
+    def check_team(self, backend, client):
+        visitor = backend.app.test_client()
+        path = "/admin/team"
+        homepage = visitor.get("/").data
+        self.assertIn(b'id="team-teacher">Professores', homepage)
+        self.assertIn(b'id="team-student">Alunos', homepage)
+        self.assertEqual(homepage.count(b'data-team-rail'), 2)
+        self.assertEqual(homepage.count(b'class="team-card"'), 6)
+        self.assertIn(b"Jessyca Almeida Bessa", homepage)
+        self.assertEqual(visitor.get(path).status_code, 302)
+        self.assertEqual(visitor.post(path).status_code, 403)
+        self.assertEqual(client.post(path).status_code, 403)
+        self.assertIn(b"Gerenciar equipe", client.get("/admin").data)
+        self.assertIn(b"Jessyca Almeida Bessa", client.get(path).data)
+        self.assertEqual(client.get(path + "/99").status_code, 404)
+        with client.session_transaction() as session:
+            csrf = session["csrf"]
+        fields = dict(action="save", csrf=csrf, category="student", name="Perfil <teste>",
+                      role="Informática", description="Pesquisa & extensão",
+                      github_url="https://github.com/octocat", website_url="https://example.org/")
+        self.assertEqual(client.post(path, data={**fields, "category": "other"}).status_code, 400)
+        self.assertEqual(client.post(path, data={**fields, "github_url": "https://example.org/"}).status_code, 400)
+        self.assertEqual(client.post(path, data={**fields, "website_url": "https://["}).status_code, 400)
+        self.assertEqual(client.post(path, data={**fields, "photo": (BytesIO(b"invalid"), "photo.png")}).status_code, 400)
+        photo = BytesIO()
+        Image.new("RGB", (450, 300)).save(photo, "PNG")
+        photo.seek(0)
+        self.assertEqual(client.post(path, data={**fields, "photo": (photo, "photo.png")}).status_code, 303)
+        homepage = visitor.get("/").data
+        self.assertIn(b'id="team-profile-7"', homepage)
+        self.assertIn(b'aria-controls="team-profile-7" aria-expanded="false"', homepage)
+        self.assertIn(b"Perfil &lt;teste&gt;", homepage.split(b'id="team-student"')[1])
+        self.assertIn("Pesquisa &amp; extensão".encode(), homepage)
+        self.assertIn(b'href="https://github.com/octocat"', homepage)
+        self.assertIn(b'href="https://example.org/"', homepage)
+        edit = path + "/7"
+        image_path = "/team-photos/7"
+        self.assertEqual(client.post(edit, data={**fields, "category": "teacher"}).status_code, 303)
+        self.assertIn(b"Perfil &lt;teste&gt;", visitor.get("/").data.split(b'id="team-student"')[0])
+        self.assertNotIn(b"Perfil &lt;teste&gt;", visitor.get("/").data.split(b'id="team-student"')[1])
+        with visitor.get(image_path) as response:
+            self.assertEqual(response.mimetype, "image/webp")
+            with Image.open(BytesIO(response.data)) as normalized:
+                self.assertEqual(normalized.size, (384, 256))
+        self.assertEqual(client.post(edit, data={**fields, "remove_photo": "yes"}).status_code, 303)
+        self.assertEqual(visitor.get(image_path).status_code, 404)
+        self.assertEqual(client.post(edit, data=dict(action="delete", csrf=csrf)).status_code, 400)
+        self.assertEqual(client.post(edit, data=dict(action="delete", csrf=csrf, confirm_delete="yes")).status_code, 303)
+        self.assertNotIn(b'id="team-profile-7"', visitor.get("/").data)

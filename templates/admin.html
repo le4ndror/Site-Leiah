@@ -1,5 +1,51 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Painel · LEIAH</title><link rel="stylesheet" href="/admin.css">
-<main><a href="/">← Voltar ao site</a><section><small>LEIAH &nbsp; / &nbsp; OPERAÇÕES</small>
-{% if authorized %}<h1>Aparência</h1><p><a class="manage-links" href="{{ url_for('admin_links') }}">Gerenciar links dos projetos →</a></p><p>Escolha o tema que os visitantes verão ao abrir o site.</p>
-<form method="post"><input type="hidden" name="csrf" value="{{ session.csrf }}"><fieldset><legend>01 &nbsp; / &nbsp; Edição sazonal</legend><h2>Natal no laboratório</h2><p>Ramos de pinheiro, luzes e uma neve leve sobre as cores do LEIAH.</p><p>Tema atual: <strong>{{ "Natal" if theme == "christmas" else "Original" }}</strong></p><button name="action" value="{{ "default" if theme == "christmas" else "christmas" }}">{{ "Restaurar tema original" if theme == "christmas" else "Ativar tema de Natal" }}</button></fieldset><button class="secondary" name="action" value="logout">Sair da conta</button></form>
-{% else %}<h1>Acesso root</h1><p>Entre para gerenciar a aparência e os links do laboratório.</p><form method="post"><input type="hidden" name="csrf" value="{{ session.csrf }}"><label>Usuário<input name="user" autocomplete="username" required></label><label>Senha<input type="password" name="password" autocomplete="current-password" required></label>{% if error %}<p role="alert">{{ error }}</p>{% endif %}<button name="action" value="login">Entrar no painel →</button></form>{% endif %}</section></main></html>
+{% extends 'admin_base.html' %}
+{% block content %}
+{% if authorized %}
+<main class="dashboard">
+  <section class="admin-hero">
+    <p class="kicker">IFCE Maranguape / Área administrativa</p>
+    <h1>Painel LEIAH<span>.</span></h1>
+    <p>Atualize o conteúdo e a aparência do site do laboratório.</p>
+    <form method="post">
+      <input type="hidden" name="csrf" value="{{ session.csrf }}">
+      <button class="secondary" name="action" value="logout">Sair da conta</button>
+    </form>
+  </section>
+  <div class="dashboard-grid">
+    <section class="dashboard-card">
+      <p class="kicker">01 / Pessoas</p><h2>Equipe</h2>
+      <p>Cadastre professores e alunos e atualize os perfis públicos.</p>
+      <a class="button" href="{{ url_for('admin_team') }}">Gerenciar equipe →</a>
+    </section>
+    <section class="dashboard-card">
+      <p class="kicker">02 / Projetos</p><h2>Links</h2>
+      <p>Gerencie os endereços, as descrições e as logos dos projetos.</p>
+      <a class="button" href="{{ url_for('admin_links') }}">Gerenciar links →</a>
+    </section>
+    <section class="dashboard-card">
+      <p class="kicker">03 / Aparência</p><h2>Tema do site</h2>
+      <p>Tema atual: <strong>{{ 'Natal' if theme == 'christmas' else 'Original' }}</strong></p>
+      <form method="post">
+        <input type="hidden" name="csrf" value="{{ session.csrf }}">
+        <button name="action" value="{{ 'default' if theme == 'christmas' else 'christmas' }}">{{ 'Restaurar tema original' if theme == 'christmas' else 'Ativar tema de Natal' }}</button>
+      </form>
+    </section>
+  </div>
+</main>
+{% else %}
+<main class="login">
+  <section class="admin-surface">
+    <p class="kicker">IFCE Maranguape / Área restrita</p>
+    <h1>Acesso root<span>.</span></h1>
+    <p>Entre para gerenciar o site do LEIAH.</p>
+    <form method="post">
+      <input type="hidden" name="csrf" value="{{ session.csrf }}">
+      <label>Usuário<input name="user" autocomplete="username" required></label>
+      <label>Senha<input type="password" name="password" autocomplete="current-password" required></label>
+      {% if error %}<p role="alert">{{ error }}</p>{% endif %}
+      <button name="action" value="login">Entrar no painel →</button>
+    </form>
+  </section>
+</main>
+{% endif %}
+{% endblock %}
