@@ -1,5 +1,6 @@
 import { createRoot } from "react-dom/client"
 import ProjectFolders, { type ProjectLink } from "@/components/project-folders"
+import TeamMotion, { readTeam } from "@/components/team-motion"
 import "./index.css"
 
 const mount = document.getElementById("project-folders")
@@ -17,4 +18,14 @@ if (mount && fallback) {
     }
   }
   if (projects.length && projects.length === cards.length) createRoot(mount).render(<ProjectFolders projects={projects} fallback={fallback} />)
+}
+
+const teamMount = document.getElementById("team-motion")
+const teamFallback = document.getElementById("team-motion-fallback")
+if (teamMount && teamFallback) {
+  const groups = readTeam(teamFallback)
+  if (groups.length && groups.every(({ id, title, members }) => id && title && members.every((member) => member.id && member.name))) {
+    createRoot(teamMount, { onUncaughtError: (error) => { teamFallback.hidden = false; console.error(error) } })
+      .render(<TeamMotion groups={groups} fallback={teamFallback} />)
+  }
 }

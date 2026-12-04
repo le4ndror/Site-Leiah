@@ -8,6 +8,8 @@ No rodapé, abra **Acesso administrativo**, entre como `root` e selecione **Gere
 
 As alterações aparecem na seção **Equipe**. Fotos e links são públicos; publique-os somente com a autorização necessária. A atualização cria a tabela automaticamente no SQLite e importa, uma única vez, os professores que já apareciam no site.
 
+Na seção Equipe, arraste um crachá de lado na barra ou deslize o carrossel no celular. Para esticar o cordão no celular sem impedir a rolagem da página, segure a presilha acima do cartão e puxe para baixo. Use Enter para virar, Esc para voltar e as setas para navegar (↓ puxa o cordão). A apresentação automática pode ser pausada e respeita a preferência por movimento reduzido.
+
 ## Servidor com Git, Python 3 e Docker Compose
 
 Depois de enviar estas alterações ao GitHub, execute no servidor:

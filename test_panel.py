@@ -135,6 +135,8 @@ class PanelTest(unittest.TestCase):
         homepage = visitor.get("/").data
         self.assertIn(b'id="team-teacher">Professores', homepage)
         self.assertIn(b'id="team-student">Alunos', homepage)
+        self.assertIn(b'id="team-motion" data-team-motion', homepage)
+        self.assertIn(b'id="team-motion-fallback"', homepage)
         self.assertEqual(homepage.count(b'data-team-rail'), 2)
         self.assertEqual(homepage.count(b'class="team-card"'), 6)
         self.assertIn(b"Jessyca Almeida Bessa", homepage)

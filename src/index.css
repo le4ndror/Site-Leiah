@@ -8,6 +8,21 @@
   --color-background: #f7f6ff;
   --color-foreground: #211b3a;
   --color-muted-foreground: #544b6a;
+  --color-card: #102242;
+  --color-card-foreground: #f1f6ff;
+  --color-muted: #25406a;
+  --color-border: #6e86ac;
+  --color-ring: #5865c3;
+  --color-chart-1: #284c8d;
+  --color-chart-2: #2c6385;
+  --color-chart-3: #3e5194;
+  --color-chart-4: #375f7b;
+  --color-chart-5: #4d5497;
+}
+
+@layer base {
+  [data-team-motion] :where(*, *::before, *::after){box-sizing:border-box;margin:0;padding:0;border:0 solid}
+  [data-team-motion] :where(button){font:inherit;color:inherit;background:none}
 }
 
 .project-folder-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,17.5rem),1fr));gap:.25rem clamp(.75rem,2vw,1.25rem);margin:.15rem auto 0}
@@ -26,3 +41,20 @@
 .project-preview .project-preview-link{margin-top:1rem;padding:.4rem .75rem;background:#382461;color:white}
 .project-preview .project-preview-close{position:absolute;right:.7rem;top:.7rem;width:44px;border:0;background:#eee7fa;color:#3a225e;cursor:pointer}
 .project-preview :is(a,button):focus-visible{outline:2px solid #7848cb;outline-offset:2px}
+
+#team-motion-fallback[hidden]{display:none}
+.team-motion-groups{display:grid;gap:1.3rem;max-width:72rem;margin:1.5rem auto 0;color:#182746}
+.team-motion-group-name{margin:.4rem 0 .55rem;font-size:clamp(1.1rem,3vw,1.5rem);font-weight:650;text-align:left}
+.team-motion-empty{padding:.85rem 1rem;border:1px dashed #b3bfd3;border-radius:.9rem}
+[data-team-motion] [data-slot="team-lanyard-rail"]{--color-background:#f5f7fc;--color-foreground:#152950;--color-muted-foreground:#4e6081;border:1px solid #dbe2ef;border-radius:1rem}
+[data-team-motion] [data-face]{--color-background:#273f68;--color-foreground:#e6efff;--color-muted-foreground:#c0d1ed}
+[data-team-motion] [data-badge]{cursor:grab}
+[data-team-motion] [data-pull-tab]{cursor:ns-resize}
+[data-team-motion] [data-gesture] :is([data-badge],[data-pull-tab]){cursor:grabbing}
+[data-team-motion] [data-links] a{color:var(--color-card-foreground)}
+[data-team-motion] [data-links] a:hover{background:var(--color-muted)}
+.team-motion-dot{display:grid;place-items:center;min-width:32px;min-height:32px;border-radius:999px;cursor:pointer}
+.team-motion-play{min-height:38px;padding:.15rem .75rem;border:1px solid #b6c2d8;border-radius:999px;cursor:pointer}
+.team-motion-play:hover{background:#e6edf8}
+.team-motion-play:focus-visible{outline:2px solid #5865c3;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){[data-team-motion] [data-badge]{cursor:pointer}}

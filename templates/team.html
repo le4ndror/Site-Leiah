@@ -1,4 +1,5 @@
-<div class="team-directory">
+<div id="team-motion" data-team-motion></div>
+<div class="team-directory" id="team-motion-fallback">
   {% for key, title in groups.items() %}
     {% set entries = members | selectattr('category', 'equalto', key) | list %}
     <section class="team-group team-group--{{ key }}" aria-labelledby="team-{{ key }}" data-team-rail>
@@ -33,7 +34,7 @@
                   <div class="team-bio" role="region" aria-label="Informações de {{ member.name }}" tabindex="0">
                     <h4>{{ member.name }}</h4>
                     {% if member.role %}<p class="team-role">{{ member.role }}</p>{% endif %}
-                    {% if member.description %}<p>{{ member.description }}</p>{% endif %}
+                    {% if member.description %}<p data-team-description>{{ member.description }}</p>{% endif %}
                     {% if not (member.role or member.description or member.github_url or member.website_url) %}<p>Sem detalhes adicionais.</p>{% endif %}
                     <div class="team-profile-links">
                       {% if member.github_url %}<a href="{{ member.github_url }}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>{% endif %}

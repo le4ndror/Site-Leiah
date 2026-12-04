@@ -1,4 +1,4 @@
-.jk *,.jk *::before,.jk *::after{box-sizing: border-box; margin: 0; padding: 0;}
+.jk :where(:not([data-team-motion], [data-team-motion] *)),.jk :where(:not([data-team-motion], [data-team-motion] *))::before,.jk :where(:not([data-team-motion], [data-team-motion] *))::after{box-sizing: border-box; margin: 0; padding: 0;}
 .jk,.jk .main{background: #060313;}
 .jk{font-family: 'Kanit', sans-serif;
   color: #D7E2EA;

@@ -1,21 +1,14 @@
 services:
-  site:
+  leiah-site:
     build: .
+    container_name: leiah-site
     restart: unless-stopped
     ports:
-      - "8085:8000"
-    secrets:
-      - root_hash
+      - "8000:8000"
+    environment:
+      - SECRET_KEY=troque-por-uma-chave-grande-e-aleatoria
     volumes:
-      - site_data:/data
-    read_only: true
-    tmpfs:
-      - /tmp
-    cap_drop: [ALL]
-    security_opt:
-      - no-new-privileges:true
-secrets:
-  root_hash:
-    file: /home/leiah/site-leiah/.secrets/root.hash
+      - leiah-data:/app/data
+
 volumes:
-  site_data:
+  leiah-data:
