@@ -6,7 +6,7 @@ services:
     ports:
       - "8000:8000"
     environment:
-      - SECRET_KEY=troque-por-uma-chave-grande-e-aleatoria
+      - SECRET_KEY=f8b629229a66f6bfdc6cde6ca8ecb01181b77501b505a75aaddcf5705fa5acd8
     volumes:
       - leiah-data:/app/data
 
