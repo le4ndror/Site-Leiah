@@ -23,6 +23,21 @@ Se o repositório for privado, configure no servidor uma chave de deploy somente
 
 Configure o proxy HTTPS do seu domínio para encaminhar ao `127.0.0.1:8080` no mesmo servidor. Não exponha diretamente essa porta: o cookie do painel exige HTTPS. Não use GitHub Pages ou um servidor de arquivos na raiz do projeto: eles não executam o backend. A imagem serve apenas os recursos públicos. A credencial fica fora do repositório e da imagem. Para trocar a senha, execute `python3 setup_root.py` e `docker compose up -d --force-recreate`. Reiniciar o serviço encerra as sessões, mas mantém o tema.
 
+## Pastas de vidro na seção Links
+
+Cada pasta usa o nome, a descrição, o endereço e o logo gerenciados no painel **Links**. A frente mostra o logo (ou a marca LEIAH); dentro há uma folha com a prévia descritiva e outra com o endereço. A prévia completa abre no próprio site, sem incorporar a página externa. Se o JavaScript não carregar, os cards antigos continuam acessíveis.
+
+O React só roda na seção Links. O componente reutilizável está em `src/components/ui/glass-folder-cards.tsx` (alias `@/components/ui`), com os estilos próprios ao lado. O CSS de entrada do Tailwind é `src/index.css`, sem Preflight para não alterar o restante do site. `components.json` reserva `src/components/ui` para componentes de interface reutilizáveis, incluindo os gerados pela CLI shadcn; as integrações específicas do site ficam em `src/components`. Não é preciso rodar `shadcn init` aqui. Para começar do zero em outro projeto Vite, use o template `react-ts`, instale `tailwindcss` e `@tailwindcss/vite`, configure o plugin e o alias `@` e então rode `npx shadcn@latest init`.
+
+Para compilar o frontend localmente com Node.js 24:
+
+```sh
+npm ci
+npm run build
+```
+
+O Flask serve o resultado em `frontend-dist/`. O `Dockerfile` já faz esse build em uma etapa própria, então não é necessário instalar Node.js no servidor nem publicar os artefatos no Git. Ao atualizar uma imagem local usada pelo Portainer, reconstrua a imagem e recrie o serviço da stack, preservando o volume `site_data`.
+
 ## Teste local sem Docker
 
 ```sh

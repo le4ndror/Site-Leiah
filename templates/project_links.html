@@ -1,4 +1,6 @@
 {% if links %}
+<div id="project-folders"></div>
+<div id="project-folders-fallback">
 <div class="project-link-grid">
   {% for link in links %}
   <article class="project-link-card">
@@ -8,6 +10,7 @@
     <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer" aria-label="Acessar {{ link.name }} (nova aba)">Acessar projeto <span aria-hidden="true">↗</span></a>
   </article>
   {% endfor %}
+</div>
 </div>
 {% else %}
 <p class="project-links-empty">Nenhum link publicado por enquanto.</p>

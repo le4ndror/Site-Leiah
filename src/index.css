@@ -1,0 +1,28 @@
+/* Skip Tailwind Preflight: Flask and the rest of the site keep their existing CSS. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@source "./";
+
+@theme {
+  --color-background: #f7f6ff;
+  --color-foreground: #211b3a;
+  --color-muted-foreground: #544b6a;
+}
+
+.project-folder-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,17.5rem),1fr));gap:.25rem clamp(.75rem,2vw,1.25rem);margin:.15rem auto 0}
+.project-folder-grid .gf-back{background:linear-gradient(145deg,#10295b,#08041c)}
+.project-folder-grid .gf-root .gf-sheet{background:linear-gradient(155deg,#171038,#08041c);color:#fff;box-shadow:inset 0 0 0 1px #ffffff33,0 8px 23px #08041c66}
+.project-folder-grid .gf-root .gf-sheet :is(.gf-summary,small){color:#ddd8ee}
+.project-preview{box-sizing:border-box;margin:auto;padding:0;width:min(29rem,calc(100% - 2rem));max-height:calc(100dvh - 2rem);overflow:auto;border:1px solid #a68dc57a;border-radius:24px;background:#fcfaff;color:#221638;box-shadow:0 22px 65px #18082f72;text-align:left}
+.project-preview::backdrop{background:#170e32a8;backdrop-filter:blur(5px)}
+.project-preview-inner{position:relative;padding:clamp(1rem,4vw,1.75rem)}
+.project-preview .project-preview-logo{box-sizing:border-box;object-fit:contain;padding:7px;background:#fff;border:1px solid #e4d8f3;border-radius:17px}
+.project-preview .project-preview-kicker{margin-top:1rem;font-size:.75rem;letter-spacing:.09em;text-transform:uppercase;color:#5b477a}
+.project-preview h3{font-size:clamp(1.3rem,4vw,1.7rem);margin:.25rem 0 .5rem;line-height:1.2;overflow-wrap:anywhere}
+.project-preview p{line-height:1.5;overflow-wrap:anywhere}
+.project-preview .project-preview-domain{font-size:.8rem;color:#5b477a;margin-top:.8rem}
+.project-preview .project-preview-link,.project-preview .project-preview-close{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:13px;gap:.4rem}
+.project-preview .project-preview-link{margin-top:1rem;padding:.4rem .75rem;background:#382461;color:white}
+.project-preview .project-preview-close{position:absolute;right:.7rem;top:.7rem;width:44px;border:0;background:#eee7fa;color:#3a225e;cursor:pointer}
+.project-preview :is(a,button):focus-visible{outline:2px solid #7848cb;outline-offset:2px}

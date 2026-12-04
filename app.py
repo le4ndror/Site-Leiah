@@ -14,6 +14,8 @@ from PIL import Image, ImageOps, UnidentifiedImageError
 from setup_root import derive
 
 ROOT = Path(__file__).resolve().parent
+PROJECT_UI = ROOT / "frontend-dist"
+PROJECT_UI_FILES = ("project-folders.css", "project-folders.js")
 STATE = Path(os.environ.get("STATE_DIR", ROOT / "state"))
 STATE.mkdir(exist_ok=True)
 DB = STATE / "site.db"
@@ -81,6 +83,10 @@ def headers(response):
 @app.get("/index.html")
 def home():
     html = (ROOT / "index.html").read_text()
+    if all((PROJECT_UI / name).is_file() for name in PROJECT_UI_FILES):
+        html = html.replace("<!-- project folder assets -->",
+                            '<link rel="stylesheet" href="/project-ui/project-folders.css">\n'
+                            '<script type="module" src="/project-ui/project-folders.js"></script>')
     with closing(sqlite3.connect(DB)) as db:
         db.row_factory = sqlite3.Row
         html = html.replace("<!-- project links -->", render_template("project_links.html", links=project_links(db)))
@@ -287,6 +293,8 @@ PUBLIC = {p.name for ext in ("css", "js", "png", "jpeg") for p in ROOT.glob("*."
 @app.get("/<path:name>")
 def asset(name):
     folder, _, file = name.partition("/")
+    if folder == "project-ui" and file in PROJECT_UI_FILES:
+        return send_from_directory(PROJECT_UI, file, conditional=True)
     if folder in {"assets", "frames", "imagens"}:
         return send_from_directory(ROOT / folder, file, conditional=True)
     if name in PUBLIC:

@@ -28,6 +28,7 @@ class PanelTest(unittest.TestCase):
                 self.assertEqual(submit("login", user="root", password="test-password").status_code, 303)
                 client.get("/admin")
                 self.check_project_links(backend, client)
+                self.check_project_folder_assets(backend)
                 self.check_team(backend, client)
                 self.assertEqual(submit("christmas").status_code, 303)
                 visitor = backend.app.test_client()
@@ -77,6 +78,8 @@ class PanelTest(unittest.TestCase):
     def check_project_links(self, backend, client):
         visitor = backend.app.test_client()
         homepage = visitor.get("/").data
+        self.assertIn(b'id="project-folders"', homepage)
+        self.assertIn(b'id="project-folders-fallback"', homepage)
         self.assertEqual(homepage.count(b'class="project-link-card"'), 5)
         self.assertLess(homepage.index(b'id="links"'), homepage.index(b'id="projetos"'))
         self.assertLess(homepage.index(b'id="projetos"'), homepage.index(b'id="eixos"'))
@@ -97,6 +100,7 @@ class PanelTest(unittest.TestCase):
         image.seek(0)
         self.assertEqual(client.post("/admin/links", data={**fields, "logo": (image, "logo.png")}).status_code, 303)
         self.assertIn(b"Projeto &lt;novo&gt;", visitor.get("/").data)
+        self.assertIn(b'src="/project-logos/6"', visitor.get("/").data)
         self.assertIn(b"Logo atual", client.get("/admin/links/6").data)
         with visitor.get("/project-logos/6") as response:
             self.assertEqual(response.mimetype, "image/webp")
@@ -109,6 +113,21 @@ class PanelTest(unittest.TestCase):
             action="delete", csrf=csrf, confirm_delete="yes")).status_code, 303)
         self.assertEqual(visitor.get("/").data.count(b'class="project-link-card"'), 5)
         self.assertEqual(visitor.get("/project-logos/6").status_code, 404)
+
+    def check_project_folder_assets(self, backend):
+        with tempfile.TemporaryDirectory() as temp, patch.object(backend, "PROJECT_UI", Path(temp)):
+            visitor = backend.app.test_client()
+            self.assertNotIn(b"/project-ui/project-folders.js", visitor.get("/").data)
+            for file in backend.PROJECT_UI_FILES:
+                (Path(temp) / file).write_text("/* test bundle */")
+            homepage = visitor.get("/").data
+            for file in backend.PROJECT_UI_FILES:
+                path = f"/project-ui/{file}"
+                self.assertIn(path.encode(), homepage)
+                with visitor.get(path) as response:
+                    self.assertEqual(response.status_code, 200)
+            (Path(temp) / "private.txt").touch()
+            self.assertEqual(visitor.get("/project-ui/private.txt").status_code, 404)
 
     def check_team(self, backend, client):
         visitor = backend.app.test_client()
