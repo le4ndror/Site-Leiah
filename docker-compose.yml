@@ -3,7 +3,7 @@ services:
     build: .
     restart: unless-stopped
     ports:
-      - "127.0.0.1:8080:8000"
+      - "8085:8000"
     secrets:
       - root_hash
     volumes:
@@ -16,6 +16,6 @@ services:
       - no-new-privileges:true
 secrets:
   root_hash:
-    file: ./.secrets/root.hash
+    file: /home/leiah/site-leiah/.secrets/root.hash
 volumes:
   site_data:
